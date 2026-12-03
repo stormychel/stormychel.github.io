@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://michelstorms.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michelstorms.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://michelstorms.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://michelstorms.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://michelstorms.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michelstorms.com/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/nl/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michelstorms.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://michelstorms.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://michelstorms.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://michelstorms.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michelstorms.com/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/fr/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michelstorms.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://michelstorms.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://michelstorms.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://michelstorms.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michelstorms.com/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/de/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michelstorms.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://michelstorms.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://michelstorms.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://michelstorms.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michelstorms.com/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/trackhound/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/pawmode/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/hovercalc/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/applemailmcp/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/supplybrain/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/ghostplug/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/librebase/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/listsweep/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/trackhound/android/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/pawmode/android/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/trackhound/press/</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/pawmode/press/</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/trackhound/roadmap/</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/opensource.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/ghostplug/support/</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/supplybrain/support/</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/stilldying/support/</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://michelstorms.com/accessibility-statement.html</loc>
+    <priority>0.2</priority>
+  </url>
+</urlset>
