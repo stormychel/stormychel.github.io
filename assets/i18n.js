@@ -3,7 +3,8 @@
  *
  * Lightweight client-side localization for a static GitHub Pages site.
  *
- * Languages: en (default / source), nl, fr.
+ * Languages: en (default / source), nl, fr, de. A page only shows (and
+ * auto-selects) the languages it has strings for in window.I18N_STRINGS.
  *
  * Region/language detection (first visit only):
  *   navigator.language(s):
@@ -22,9 +23,12 @@
  * data-i18n inside); translation values may contain inline HTML.
  */
 (function () {
-  var SUPPORTED = ['en', 'nl', 'fr'];
+  var ALL = ['en', 'nl', 'fr', 'de'];
   var STORE_KEY = 'site-lang';
-  var LABELS = [['en', 'EN'], ['nl', 'NL'], ['fr', 'FR']];
+  var LABELS = [['en', 'EN'], ['nl', 'NL'], ['fr', 'FR'], ['de', 'DE']];
+
+  // Languages this page actually has strings for (English is always available).
+  var SUPPORTED = ALL.filter(function (l) { return l === 'en' || !!(window.I18N_STRINGS || {})[l]; });
 
   function strings() { return window.I18N_STRINGS || {}; }
 
@@ -40,6 +44,7 @@
       var l = (list[i] || '').toLowerCase();
       if (l.indexOf('nl') === 0) return 'nl';
       if (l.indexOf('fr') === 0) return 'fr';
+      if (l.indexOf('de') === 0) return SUPPORTED.indexOf('de') > -1 ? 'de' : 'en';
       if (l.indexOf('en') === 0) return 'en';
     }
     return 'en';
@@ -143,7 +148,7 @@
     // a consistent mobile menu. The toggle goes in before the switcher so the
     // switcher stays rightmost.
     var links = nav.querySelector('.nav-links');
-    if (links && !nav.querySelector('.nav-toggle') && !nav.querySelector('.i18n-nav-toggle')) {
+    if (links && !nav.querySelector('.nav-toggle') && !nav.querySelector('.menu') && !nav.querySelector('.i18n-nav-toggle')) {
       nav.classList.add('i18n-auto-nav');
       var tg = document.createElement('button');
       tg.type = 'button';
@@ -168,7 +173,7 @@
     box.className = 'lang-switch';
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', 'Language');
-    LABELS.forEach(function (p) {
+    LABELS.filter(function (p) { return SUPPORTED.indexOf(p[0]) > -1; }).forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('data-lang', p[0]);
