@@ -11,18 +11,18 @@
     <lastBuildDate>Sat, 07 Nov 2026 09:08:05 +0000</lastBuildDate>
 
     <item>
-      <title>New version 1.6.2 - Count paused Upwork contracts in the weekly total</title>
-      <sparkle:releaseNotesLink>https://michelstorms.com/workedup/sparkle/notes/workedup-1.6.2.html</sparkle:releaseNotesLink>
+      <title>New version 1.7.0 - Configurable targets and a Settings window</title>
+      <sparkle:releaseNotesLink>https://michelstorms.com/workedup/sparkle/notes/workedup-1.7.0.html</sparkle:releaseNotesLink>
       <pubDate>Sat, 07 Nov 2026 09:08:05 +0000</pubDate>
 
       <enclosure
-          url="https://michelstorms.com/workedup/sparkle/releases/WorkedUp_v1.6.2_20.zip"
-          sparkle:shortVersionString="1.6.2"
-          sparkle:version="20"
+          url="https://michelstorms.com/workedup/sparkle/releases/WorkedUp_v1.7.0_21.zip"
+          sparkle:shortVersionString="1.7.0"
+          sparkle:version="21"
           sparkle:minimumSystemVersion="13.1"
           sparkle:os="macos"
-          sparkle:edSignature="JR/zVgT4zOtg4VJfoG53mWoPrtxU4qRUN34lAxFh+kPPZ3n1zViO+t6Z+sXQXfa647Ub3EBva2+aspVbSRxjCA=="
-          length="2387642"
+          sparkle:edSignature="vmqtdAZdxHtJ2tEaKrWJ6UG0GwnybHf0H9j9/C1kSostymkzE81Np9X6zslJcE1Kp4ZMvB5aM/kB8PoiIqrRDQ=="
+          length="2421301"
           type="application/octet-stream" />
 
       <sparkle:minimumAutoupdateVersion>2.0</sparkle:minimumAutoupdateVersion>
