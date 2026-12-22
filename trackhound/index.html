@@ -3,822 +3,555 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.title">TrackHound — Customisable offline navigation for every drive and ride</title>
-  <meta name="description" data-i18n-attr="content:meta.description" content="TrackHound is customisable, offline navigation for everyday drives, motorcycle and bike rides, 4x4 trips, gravel detours, and weekend loops — four route styles, on-device routing, and downloadable maps that work with no signal.">
+  <title data-i18n="meta.title">TrackHound: offline navigation for small roads, gravel and dirt</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="TrackHound sends you down small roads, farm tracks and dirt on purpose. Routes are worked out on your phone, with or without signal. Turn-by-turn and CarPlay are free with the Basic style.">
   <link rel="canonical" href="https://michelstorms.com/trackhound/">
+  <meta name="theme-color" content="#eef0ea">
 
-  <link rel="icon" type="image/png" href="../assets/logo-og.png">
-  <link rel="apple-touch-icon" href="../assets/logo-og.png">
+  <link rel="icon" type="image/webp" href="/assets/trackhound/icon-192.webp">
+  <link rel="apple-touch-icon" href="/assets/apps/trackhound/icon.png">
 
-  <meta property="og:title" content="TrackHound — Customisable offline navigation for every drive and ride">
-  <meta property="og:description" content="Customisable, offline navigation for everyday drives, motorcycle and bike rides, 4x4 trips, and weekend loops. Four route styles, on-device routing, works with no signal.">
+  <meta property="og:title" data-i18n-attr="content:meta.title" content="TrackHound: offline navigation for small roads, gravel and dirt">
+  <meta property="og:description" data-i18n-attr="content:meta.description" content="TrackHound sends you down small roads, farm tracks and dirt on purpose. Routes are worked out on your phone, with or without signal. Turn-by-turn and CarPlay are free with the Basic style.">
   <meta property="og:url" content="https://michelstorms.com/trackhound/">
   <meta property="og:site_name" content="Michel Storms">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://michelstorms.com/assets/apps/trackhound/composite_promo.jpg">
-
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TrackHound — Customisable offline navigation for every drive and ride">
-  <meta name="twitter:description" content="Customisable, offline navigation for everyday drives, motorcycle and bike rides, 4x4 trips, and weekend loops. Four route styles, works with no signal.">
   <meta name="twitter:image" content="https://michelstorms.com/assets/apps/trackhound/composite_promo.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy: #2b1c10;
-      --navy-light: #3d2817;
-      --navy-dark: #180e08;
-      --white: #ffffff;
-      --off-white: #faf7f3;
-      --gray-100: #f3eee7;
-      --gray-200: #e6ded2;
-      --gray-300: #cabba9;
-      --gray-400: #9a8a78;
-      --gray-500: #5f5346;
-      --accent: #f28425;
-      --accent-light: #f7a155;
-      --font-heading: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-
-    html { -webkit-font-smoothing: antialiased; }
-
-    body {
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--navy);
-      background: var(--white);
-    }
-
-    img { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ===== Navigation ===== */
-    nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--gray-200);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    .nav-logo {
-      font-family: var(--font-heading);
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--navy);
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--gray-500);
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--navy); }
-
-    /* ===== Hero ===== */
-    .hero {
-      text-align: center;
-      padding: 100px 24px 72px;
-      background: linear-gradient(160deg, var(--white) 0%, var(--off-white) 50%, var(--gray-100) 100%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -40%;
-      right: -20%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(242, 132, 37, 0.10) 0%, transparent 70%);
-      border-radius: 50%;
-    }
-
-    .hero-content {
-      position: relative;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .hero-icon {
-      width: 108px;
-      height: 108px;
-      border-radius: 24px;
-      margin: 0 auto 28px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
-    }
-
-    .hero-label {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-heading);
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--navy);
-      margin-bottom: 16px;
-      letter-spacing: -0.03em;
-    }
-
-    .hero p {
-      font-size: 1.125rem;
-      color: var(--gray-500);
-      max-width: 580px;
-      margin: 0 auto 40px;
-      line-height: 1.8;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* ===== App Store Badge ===== */
-    .mas-badge {
-      display: inline-block;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-
-    .mas-badge:hover {
-      transform: translateY(-2px);
-      opacity: 0.85;
-    }
-
-    .mas-badge img {
-      height: 48px;
-      width: auto;
-    }
-
-    .footer-attribution { font-size: 0.7rem; opacity: 0.6; max-width: 620px; margin: 8px auto 0; }
-
-    /* ===== Android closed-test badge (same footprint as the App Store badge) ===== */
-    .play-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-sizing: border-box;
-      width: 143.6px;  /* the App Store badge at 48px tall (SVG is 119.66 x 40) */
-      height: 48px;
-      padding: 0 8px;
-      background: #000;
-      color: #fff;
-      border: 1px solid #a6a6a6;
-      border-radius: 9px;
-      text-decoration: none;
-      text-align: left;
-      white-space: nowrap;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    .play-badge:hover { transform: translateY(-2px); opacity: 0.85; color: #fff; }
-    .play-badge svg { width: 24px; height: 24px; flex: none; }
-    .play-badge .play-small { display: block; font-size: 0.6rem; line-height: 1.1; letter-spacing: 0.02em; }
-    .play-badge .play-big { display: block; font-size: 1.05rem; font-weight: 600; line-height: 1.15; }
-    .hero-note {
-      font-size: 0.85rem;
-      color: var(--gray-400);
-      margin-top: 18px;
-    }
-
-    /* ===== Screenshot Showcase ===== */
-    .showcase {
-      background: var(--navy);
-      padding: 72px 0;
-      overflow: hidden;
-    }
-
-    .showcase img {
-      /* `width` is required, not just `max-width`: the source image is 1920px wide, so a
-         bare `max-width: 960px` still rendered it at 960px on a phone and `overflow: hidden`
-         on the section cropped the right-hand side off instead of scaling it down. */
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    /* ===== Sections ===== */
-    section { padding: 88px 0; }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-family: var(--font-heading);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--navy);
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-    }
-
-    .section-subtitle {
-      font-size: 1.05rem;
-      color: var(--gray-500);
-      max-width: 560px;
-      line-height: 1.7;
-    }
-
-    /* ===== Features ===== */
-    .features { background: var(--white); }
-
-    .features-header {
-      text-align: center;
-      margin-bottom: 56px;
-    }
-
-    .features-header .section-subtitle {
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .feature-card {
-      background: var(--off-white);
-      border: 1px solid var(--gray-200);
-      border-radius: 16px;
-      padding: 32px 28px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-    }
-
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      background: var(--navy);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .feature-icon svg { width: 22px; height: 22px; }
-
-    .feature-card h3 {
-      font-family: var(--font-heading);
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--navy);
-    }
-
-    .feature-card p {
-      font-size: 0.9rem;
-      color: var(--gray-500);
-      line-height: 1.6;
-    }
-
-    /* ===== Route Styles Section ===== */
-    .styles {
-      background: var(--off-white);
-    }
-
-    .styles-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .style-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 16px;
-      padding: 28px;
-    }
-
-    .style-card .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(242, 132, 37, 0.12);
-      padding: 5px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .style-card h3 {
-      font-family: var(--font-heading);
-      font-size: 1.4rem;
-      margin-bottom: 8px;
-      color: var(--navy);
-    }
-
-    .style-card p {
-      font-size: 0.95rem;
-      color: var(--gray-500);
-      line-height: 1.65;
-    }
-
-    /* ===== CTA ===== */
-    .cta {
-      background: var(--navy);
-      color: var(--white);
-      text-align: center;
-    }
-
-    .cta .section-label { color: var(--accent-light); }
-    .cta .section-title { color: var(--white); }
-
-    .cta .section-subtitle {
-      color: var(--gray-300);
-      margin-left: auto;
-      margin-right: auto;
-      margin-bottom: 32px;
-    }
-
-    /* ===== Footer ===== */
-    footer {
-      background: var(--navy-dark);
-      color: var(--gray-300);
-      padding: 26px 24px;
-    }
-
-    .footer-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .footer-inner p {
-      font-size: 0.8rem;
-      color: var(--gray-400);
-    }
-
-    .footer-inner a {
-      color: var(--gray-300);
-      transition: color 0.2s;
-    }
-
-    .footer-inner a:hover { color: var(--white); }
-
-    .legal-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-    }
-
-    .legal-links a {
-      color: var(--gray-400);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .legal-links a:hover { color: var(--white); }
-
-    /* ===== Responsive ===== */
-    @media (max-width: 768px) {
-      .hero { padding: 72px 24px 56px; }
-      .hero h1 { font-size: 2.4rem; }
-      section { padding: 64px 0; }
-      .features-grid { grid-template-columns: 1fr; }
-      .styles-grid { grid-template-columns: 1fr; gap: 16px; }
-      .nav-links { gap: 16px; }
-      .showcase { padding: 48px 0; }
-    }
-
-    @media (max-width: 480px) {
-      .hero-buttons { flex-direction: column; align-items: center; }
-      .footer-inner { flex-direction: column; text-align: center; }
-    }
-  </style>
-
+  <link rel="preload" href="/assets/trackhound/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/trackhound/trackhound.css">
   <!-- i18n: cloak non-English first paint to prevent a flash of untranslated (English) content -->
   <script>
   (function(){try{var l=localStorage.getItem('site-lang');if(!l){var a=navigator.languages||[navigator.language||'en'],i,x;for(i=0;i<a.length;i++){x=(a[i]||'').toLowerCase();if(x.indexOf('nl')===0){l='nl';break;}if(x.indexOf('fr')===0){l='fr';break;}if(x.indexOf('en')===0){l='en';break;}}}if(l&&l!=='en'){var d=document.documentElement;d.setAttribute('data-i18n-cloak','');d.lang=l;setTimeout(function(){d.removeAttribute('data-i18n-cloak');},1500);}}catch(e){}})();
   </script>
   <style>html[data-i18n-cloak] body{visibility:hidden}</style>
-<script async src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="1796797E-6F65-462C-AB36-0BC95C447804"></script>
+  <script async src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="1796797E-6F65-462C-AB36-0BC95C447804"></script>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header class="bar">
+  <nav class="nav-inner" aria-label="TrackHound">
+    <a class="nav-logo" href="/trackhound/"><img src="/assets/trackhound/icon-192.webp" width="38" height="38" alt=""><span>TrackHound</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+    <ul class="nav-links" id="menu">
+      <li><a href="/trackhound/android/">Android</a></li>
+      <li><a href="/trackhound/roadmap/" data-i18n="nav.roadmap">Roadmap</a></li>
+      <li><a href="/trackhound/press/" data-i18n="nav.press">Press</a></li>
+      <li><a class="get" href="https://apps.apple.com/app/apple-store/id6762570002?pt=617157&amp;ct=web-hero&amp;mt=8" data-i18n="nav.get">Get the app</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
 
-  <nav>
-    <div class="nav-inner">
-      <a href="https://michelstorms.com/" class="nav-logo">Michel Storms</a>
-      <ul class="nav-links">
-        <li><a href="https://michelstorms.com/" data-i18n="nav.home">Home</a></li>
-        <li><a href="https://michelstorms.com/apps.html" data-i18n="nav.apps">Apps</a></li>
+<section class="hero">
+  <div class="stage">
+    <div class="map">
+      <picture>
+        <source media="(max-width: 860px)" srcset="/assets/trackhound/map/map-light-phone.webp" width="1360" height="1122">
+        <img src="/assets/trackhound/map/map-light-desk.webp" width="2550" height="1598" alt="" fetchpriority="high">
+      </picture>
+      <svg viewBox="140 250 1500 940" data-desk="140 250 1500 940" data-phone="790 420 800 660" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the Belgian Ardennes with four routes from La Roche-en-Ardenne to Houffalize, one for each route style" data-i18n-attr="aria-label:hero.map"><text x="1040" y="640" class="" text-anchor="middle">Samrée</text><text x="1236" y="842" class="" text-anchor="middle">Nadrin</text><text x="1001" y="1036" class="" text-anchor="middle">Ortho</text><text x="1310" y="800" class="" text-anchor="middle">Wibrin</text><text x="1330" y="520" class="" text-anchor="middle">Tailles</text><text x="1147" y="1200" class="" text-anchor="middle">Bertogne</text><text x="1290" y="1062" class="river" text-anchor="middle">Ourthe</text><g data-r="fastest"><path class="r case" d="M878.5,743.8L878.3,744.5L876.9,744L876.1,747.5L877.1,749L880.4,749L881.5,752.1L881.3,754.1L876.2,752.6L874.7,751.1L874.2,749.4L874,746.1L875.2,740.7L875,739.2L873.9,737.4L876.8,728.7L877.9,728.1L879,728.8L881.8,734.6L887.3,731.4L891.6,725.5L892.1,722.6L891.8,717.1L888.8,707.1L884.9,700.7L879.2,696.4L867.6,691.1L867,690L867.2,688.8L870.3,684.9L877.6,672L880.7,669.3L886,667L889,664.6L901.2,660.1L903,660.1L906.3,662.1L907.6,661.7L908.4,660.5L908.6,657.4L911.8,655.1L918.2,646.5L919.9,641.8L920.4,636.8L921.1,635.1L929.6,626.7L935.4,624.6L940.3,620.3L949.6,621.5L954.7,623L956.4,622.8L959.1,621.2L959.6,620L959.2,619.2L955.2,617.3L952.8,614.2L952.7,612.5L956.3,605.6L957.3,599.5L964.1,593.7L968.9,591.2L973.4,590.3L987.4,593.9L990.5,596.3L993.5,601.1L995.6,602.9L998.6,604.3L1004.7,604.7L1007.4,605.6L1010.2,607.9L1015.7,615.1L1018.2,616.6L1021.4,617.1L1050.5,612.3L1117.6,587.3L1122.1,584.7L1164.5,551.2L1168.2,549.1L1172,548.2L1222.8,542.5L1227.8,540.8L1324.8,449.2L1328.7,446.2L1330.6,445.5L1341.1,449.1L1377.6,469L1394,480.2L1437.6,521.2L1443.7,529.4L1446.6,536L1448.4,543.4L1450.3,558.2L1452.3,568.8L1470.1,640.2L1472.3,651.1L1473.9,665.8L1475.7,706.3L1478.5,724.6L1481.4,734.9L1486.1,747.3L1512,804.8L1514.8,813.9L1517,824.7L1518.1,837L1517.6,849.2L1515.8,861.3L1512.5,873L1507.8,884.3L1501.8,894.9L1497.4,898.4L1490.5,900L1487.9,912.7L1488.3,916.8L1490.6,920.6L1494.1,922.7L1501.9,924.5L1503.7,926L1504.9,928.4L1506.1,937.2L1505.6,940.2L1489.3,961.1L1490,962.9L1491.7,963.4L1496.4,959.6L1500.3,957.9L1502.4,958.4L1504.6,960.4L1505.6,962.2L1506.8,969.8L1504,971.3L1503.7,972.1L1504.6,979L1503.3,979.3"/><path class="r line" d="M878.5,743.8L878.3,744.5L876.9,744L876.1,747.5L877.1,749L880.4,749L881.5,752.1L881.3,754.1L876.2,752.6L874.7,751.1L874.2,749.4L874,746.1L875.2,740.7L875,739.2L873.9,737.4L876.8,728.7L877.9,728.1L879,728.8L881.8,734.6L887.3,731.4L891.6,725.5L892.1,722.6L891.8,717.1L888.8,707.1L884.9,700.7L879.2,696.4L867.6,691.1L867,690L867.2,688.8L870.3,684.9L877.6,672L880.7,669.3L886,667L889,664.6L901.2,660.1L903,660.1L906.3,662.1L907.6,661.7L908.4,660.5L908.6,657.4L911.8,655.1L918.2,646.5L919.9,641.8L920.4,636.8L921.1,635.1L929.6,626.7L935.4,624.6L940.3,620.3L949.6,621.5L954.7,623L956.4,622.8L959.1,621.2L959.6,620L959.2,619.2L955.2,617.3L952.8,614.2L952.7,612.5L956.3,605.6L957.3,599.5L964.1,593.7L968.9,591.2L973.4,590.3L987.4,593.9L990.5,596.3L993.5,601.1L995.6,602.9L998.6,604.3L1004.7,604.7L1007.4,605.6L1010.2,607.9L1015.7,615.1L1018.2,616.6L1021.4,617.1L1050.5,612.3L1117.6,587.3L1122.1,584.7L1164.5,551.2L1168.2,549.1L1172,548.2L1222.8,542.5L1227.8,540.8L1324.8,449.2L1328.7,446.2L1330.6,445.5L1341.1,449.1L1377.6,469L1394,480.2L1437.6,521.2L1443.7,529.4L1446.6,536L1448.4,543.4L1450.3,558.2L1452.3,568.8L1470.1,640.2L1472.3,651.1L1473.9,665.8L1475.7,706.3L1478.5,724.6L1481.4,734.9L1486.1,747.3L1512,804.8L1514.8,813.9L1517,824.7L1518.1,837L1517.6,849.2L1515.8,861.3L1512.5,873L1507.8,884.3L1501.8,894.9L1497.4,898.4L1490.5,900L1487.9,912.7L1488.3,916.8L1490.6,920.6L1494.1,922.7L1501.9,924.5L1503.7,926L1504.9,928.4L1506.1,937.2L1505.6,940.2L1489.3,961.1L1490,962.9L1491.7,963.4L1496.4,959.6L1500.3,957.9L1502.4,958.4L1504.6,960.4L1505.6,962.2L1506.8,969.8L1504,971.3L1503.7,972.1L1504.6,979L1503.3,979.3" style="stroke:var(--fastest)"/></g><g data-r="shortest"><path class="r case" d="M878.5,743.8L878.3,744.5L876.9,744L876.1,747.1L876.7,748.7L878.3,749.2L880.4,749L885.7,745.7L890.4,743.7L896.6,743.4L899.9,744L901.5,744.8L902.9,746.4L904.1,751L903.8,760.7L904.3,764L906.5,766.9L910.2,768.4L914.7,759.6L917.3,751.5L918.5,749.2L926.5,741.4L930.9,741L941.6,733.3L944.4,733.8L949.5,733.3L957.3,730.4L959.7,728.8L963.7,728L967.8,728.2L968.5,728.4L969.2,731.6L970.9,733.6L973.6,735.9L978.6,738.5L983.2,737.6L986.4,738.9L993.6,740.4L995.7,741.5L1001.4,742.3L1004.9,744.3L1010.6,746.3L1014.8,746.9L1020.6,743L1023,742.2L1026.2,740.1L1030.7,734.2L1034.9,731L1035.6,723.6L1043.7,721.4L1045.3,722.6L1046.8,725L1047.4,724.8L1048.6,723.5L1048.2,720.6L1057.7,719.2L1064.4,714.6L1067.1,710.6L1071.3,707.4L1070.7,705.8L1073,706.3L1074.9,708.9L1076.6,714.7L1076.2,720.2L1076.9,724.7L1075.1,728L1075.4,729.6L1079.1,729.8L1082.6,732.8L1085.3,733.1L1088,734.7L1099.1,735L1106.8,732.7L1110.5,730.7L1114.2,729.7L1119.7,732.6L1126.1,740.1L1127.6,740.9L1138.8,741.3L1139.3,748.6L1137.8,751.1L1134.4,753L1134.8,755.9L1138.2,762.1L1144.1,768.4L1145.8,774.2L1154.4,786.9L1159.5,797.1L1163.3,801L1166.9,806.9L1173.5,815.7L1176,821.1L1177.7,828.5L1185.7,835.5L1187.9,839.3L1188.7,844.3L1191.3,848.6L1197.4,853.8L1206.1,866.8L1229,892.2L1231.6,893.1L1253.7,896L1269.4,900.8L1276.6,900.6L1284.4,898.5L1289.8,898.2L1293.4,899.9L1296.6,904.3L1298.2,903L1304.9,899.7L1305.5,897.9L1304.4,895.2L1304.8,894.8L1310.6,894.1L1313.5,892.4L1319.7,891.3L1322.4,891.3L1322.9,892.3L1321.9,895.5L1321.8,897.7L1324.2,900.4L1328.3,901L1333.2,900L1336.1,900L1341.7,898.6L1350.3,895.5L1355,891.9L1364,892.7L1367.2,889.9L1370.5,889.9L1378.2,892.7L1380.7,896.3L1383.2,897.7L1386.2,901.6L1388.2,902.5L1396.4,904.4L1397.9,905.6L1400,908.6L1402,909.8L1418.5,911.6L1420.2,912.3L1427.1,913.1L1430.1,913.9L1440.4,912.6L1445.1,914.2L1452.7,914L1455.3,916L1456.5,918.5L1458.9,928.1L1463.8,937.3L1465.6,943.3L1468.2,945.1L1470,942.6L1470.5,942.9L1473.9,945.7L1477.5,950L1483.5,952.8L1485.4,952.7L1493.5,950L1495.6,952.7L1492.2,956.9L1494.4,957L1498,955.8L1499.1,956.7L1502.8,957.8L1504.7,959.6L1507.5,965.1L1507.2,966.4L1506.4,966.7L1506.8,969.8L1504,971.3L1503.7,972.1L1504.6,979L1503.3,979.3"/><path class="r line" d="M878.5,743.8L878.3,744.5L876.9,744L876.1,747.1L876.7,748.7L878.3,749.2L880.4,749L885.7,745.7L890.4,743.7L896.6,743.4L899.9,744L901.5,744.8L902.9,746.4L904.1,751L903.8,760.7L904.3,764L906.5,766.9L910.2,768.4L914.7,759.6L917.3,751.5L918.5,749.2L926.5,741.4L930.9,741L941.6,733.3L944.4,733.8L949.5,733.3L957.3,730.4L959.7,728.8L963.7,728L967.8,728.2L968.5,728.4L969.2,731.6L970.9,733.6L973.6,735.9L978.6,738.5L983.2,737.6L986.4,738.9L993.6,740.4L995.7,741.5L1001.4,742.3L1004.9,744.3L1010.6,746.3L1014.8,746.9L1020.6,743L1023,742.2L1026.2,740.1L1030.7,734.2L1034.9,731L1035.6,723.6L1043.7,721.4L1045.3,722.6L1046.8,725L1047.4,724.8L1048.6,723.5L1048.2,720.6L1057.7,719.2L1064.4,714.6L1067.1,710.6L1071.3,707.4L1070.7,705.8L1073,706.3L1074.9,708.9L1076.6,714.7L1076.2,720.2L1076.9,724.7L1075.1,728L1075.4,729.6L1079.1,729.8L1082.6,732.8L1085.3,733.1L1088,734.7L1099.1,735L1106.8,732.7L1110.5,730.7L1114.2,729.7L1119.7,732.6L1126.1,740.1L1127.6,740.9L1138.8,741.3L1139.3,748.6L1137.8,751.1L1134.4,753L1134.8,755.9L1138.2,762.1L1144.1,768.4L1145.8,774.2L1154.4,786.9L1159.5,797.1L1163.3,801L1166.9,806.9L1173.5,815.7L1176,821.1L1177.7,828.5L1185.7,835.5L1187.9,839.3L1188.7,844.3L1191.3,848.6L1197.4,853.8L1206.1,866.8L1229,892.2L1231.6,893.1L1253.7,896L1269.4,900.8L1276.6,900.6L1284.4,898.5L1289.8,898.2L1293.4,899.9L1296.6,904.3L1298.2,903L1304.9,899.7L1305.5,897.9L1304.4,895.2L1304.8,894.8L1310.6,894.1L1313.5,892.4L1319.7,891.3L1322.4,891.3L1322.9,892.3L1321.9,895.5L1321.8,897.7L1324.2,900.4L1328.3,901L1333.2,900L1336.1,900L1341.7,898.6L1350.3,895.5L1355,891.9L1364,892.7L1367.2,889.9L1370.5,889.9L1378.2,892.7L1380.7,896.3L1383.2,897.7L1386.2,901.6L1388.2,902.5L1396.4,904.4L1397.9,905.6L1400,908.6L1402,909.8L1418.5,911.6L1420.2,912.3L1427.1,913.1L1430.1,913.9L1440.4,912.6L1445.1,914.2L1452.7,914L1455.3,916L1456.5,918.5L1458.9,928.1L1463.8,937.3L1465.6,943.3L1468.2,945.1L1470,942.6L1470.5,942.9L1473.9,945.7L1477.5,950L1483.5,952.8L1485.4,952.7L1493.5,950L1495.6,952.7L1492.2,956.9L1494.4,957L1498,955.8L1499.1,956.7L1502.8,957.8L1504.7,959.6L1507.5,965.1L1507.2,966.4L1506.4,966.7L1506.8,969.8L1504,971.3L1503.7,972.1L1504.6,979L1503.3,979.3" style="stroke:var(--shortest)"/></g><g data-r="curviest"><path class="r case" d="M878.5,743.8L878.3,744.5L876.9,744L876.2,747.9L877.6,749.1L880.4,749L881.5,752.1L881.3,754.1L883.4,753.9L884.8,756.4L885.6,759.7L885.2,765.6L886,768.7L888.1,771.1L896,775L898.3,777.1L899.7,780.8L901.3,790.5L904.1,795L905.7,798.9L911.6,804.6L912.9,808.9L916.2,810.5L922.2,809.5L924.9,810.7L925.7,811.8L925.6,815L926.3,816.6L929.8,820L931.4,819.7L936.5,816.3L939,816.8L940.4,818.3L941.7,821.6L956.1,836L959.6,840.4L967.6,847.1L973.5,850.7L976.8,854.6L983.5,859.6L988,866.6L989.8,871.6L996.4,881.3L997.3,891.6L1002.7,904.2L1004.7,911.8L1015.3,942.8L1017.3,946.3L1017.8,946.1L1018.9,947.1L1022.7,952.7L1031.4,959.9L1049.9,986L1057.9,977.2L1071.6,964.6L1077.7,960L1088.8,954.9L1098.8,944.9L1111.5,935.2L1112.4,933.1L1111.9,927.1L1113.2,924.9L1134,915.6L1138.5,910.9L1145,906.4L1158.9,892.6L1161.6,891.3L1163.4,892L1165,896.5L1165.4,901.9L1167.7,912.7L1168.8,922.6L1168.4,929.8L1166.8,933.6L1164.5,935L1161.3,934.5L1158.7,935.5L1159.3,936.9L1162.2,938.6L1166.3,938.4L1170.4,935.6L1173,932.2L1176.1,926.4L1176.7,924.1L1176.4,920.2L1177.7,919.1L1181.8,920.1L1190.5,923.9L1193.2,924.5L1200.5,924.3L1210.3,922.6L1223.8,929.2L1229.8,930.4L1231.9,930.3L1238.5,926.4L1241.9,923.1L1244.1,919.6L1264.7,901.5L1267.8,900.5L1277.6,900.5L1283.6,898.7L1289,898.1L1292.5,899.3L1295.6,902.3L1296.5,903.8L1298,909.5L1297.9,917.4L1294.1,926L1293.4,933.7L1289.8,938.8L1289.9,941.9L1293.2,946.6L1301.2,943L1304.8,943.1L1308,944.4L1309.1,948.1L1306.7,958.7L1308.2,963.7L1309.9,974.6L1311.2,975.7L1313.5,975.3L1317.7,972.6L1320.8,971.7L1335.9,970L1344,969.7L1352.3,968.2L1356.2,966.5L1359.1,960L1362.3,957.9L1364.8,957.9L1371.6,960L1378.6,964.3L1379.7,963.8L1381.5,959.7L1382.5,958.9L1383.7,958.7L1390.6,960.3L1392,960.1L1393.8,958.2L1397,945.8L1400.7,943.8L1401.5,944.2L1403.6,947.8L1405.9,955.9L1406.5,960.9L1408.3,963.5L1410.2,964.1L1411.8,963.5L1415.4,958.2L1417.3,957.4L1420.4,958.9L1423.4,963.6L1424.6,964.3L1427.6,964.2L1432.5,962.3L1436,962.3L1437.1,962.9L1437.9,964.4L1438.2,966.7L1437.7,970.9L1438.8,974L1440.7,975.6L1447.5,978.9L1449.8,978.7L1453.4,975.1L1455.9,973.8L1469.9,974.1L1471.2,975.3L1472.1,979.9L1473.2,981L1480.2,982.8L1485.8,983.3L1490.9,986.1L1493.1,988L1495.3,988.9L1497.3,988.5L1498.7,986.5L1499.3,976.5L1501.7,974.5L1502.3,971.1L1503.3,970.8L1504,971.3L1503.6,972.8L1504.6,979L1503.3,979.3"/><path class="r line" d="M878.5,743.8L878.3,744.5L876.9,744L876.2,747.9L877.6,749.1L880.4,749L881.5,752.1L881.3,754.1L883.4,753.9L884.8,756.4L885.6,759.7L885.2,765.6L886,768.7L888.1,771.1L896,775L898.3,777.1L899.7,780.8L901.3,790.5L904.1,795L905.7,798.9L911.6,804.6L912.9,808.9L916.2,810.5L922.2,809.5L924.9,810.7L925.7,811.8L925.6,815L926.3,816.6L929.8,820L931.4,819.7L936.5,816.3L939,816.8L940.4,818.3L941.7,821.6L956.1,836L959.6,840.4L967.6,847.1L973.5,850.7L976.8,854.6L983.5,859.6L988,866.6L989.8,871.6L996.4,881.3L997.3,891.6L1002.7,904.2L1004.7,911.8L1015.3,942.8L1017.3,946.3L1017.8,946.1L1018.9,947.1L1022.7,952.7L1031.4,959.9L1049.9,986L1057.9,977.2L1071.6,964.6L1077.7,960L1088.8,954.9L1098.8,944.9L1111.5,935.2L1112.4,933.1L1111.9,927.1L1113.2,924.9L1134,915.6L1138.5,910.9L1145,906.4L1158.9,892.6L1161.6,891.3L1163.4,892L1165,896.5L1165.4,901.9L1167.7,912.7L1168.8,922.6L1168.4,929.8L1166.8,933.6L1164.5,935L1161.3,934.5L1158.7,935.5L1159.3,936.9L1162.2,938.6L1166.3,938.4L1170.4,935.6L1173,932.2L1176.1,926.4L1176.7,924.1L1176.4,920.2L1177.7,919.1L1181.8,920.1L1190.5,923.9L1193.2,924.5L1200.5,924.3L1210.3,922.6L1223.8,929.2L1229.8,930.4L1231.9,930.3L1238.5,926.4L1241.9,923.1L1244.1,919.6L1264.7,901.5L1267.8,900.5L1277.6,900.5L1283.6,898.7L1289,898.1L1292.5,899.3L1295.6,902.3L1296.5,903.8L1298,909.5L1297.9,917.4L1294.1,926L1293.4,933.7L1289.8,938.8L1289.9,941.9L1293.2,946.6L1301.2,943L1304.8,943.1L1308,944.4L1309.1,948.1L1306.7,958.7L1308.2,963.7L1309.9,974.6L1311.2,975.7L1313.5,975.3L1317.7,972.6L1320.8,971.7L1335.9,970L1344,969.7L1352.3,968.2L1356.2,966.5L1359.1,960L1362.3,957.9L1364.8,957.9L1371.6,960L1378.6,964.3L1379.7,963.8L1381.5,959.7L1382.5,958.9L1383.7,958.7L1390.6,960.3L1392,960.1L1393.8,958.2L1397,945.8L1400.7,943.8L1401.5,944.2L1403.6,947.8L1405.9,955.9L1406.5,960.9L1408.3,963.5L1410.2,964.1L1411.8,963.5L1415.4,958.2L1417.3,957.4L1420.4,958.9L1423.4,963.6L1424.6,964.3L1427.6,964.2L1432.5,962.3L1436,962.3L1437.1,962.9L1437.9,964.4L1438.2,966.7L1437.7,970.9L1438.8,974L1440.7,975.6L1447.5,978.9L1449.8,978.7L1453.4,975.1L1455.9,973.8L1469.9,974.1L1471.2,975.3L1472.1,979.9L1473.2,981L1480.2,982.8L1485.8,983.3L1490.9,986.1L1493.1,988L1495.3,988.9L1497.3,988.5L1498.7,986.5L1499.3,976.5L1501.7,974.5L1502.3,971.1L1503.3,970.8L1504,971.3L1503.6,972.8L1504.6,979L1503.3,979.3" style="stroke:var(--curviest)"/></g><g data-r="unpavediest"><path class="r case" d="M878.5,743.8L878.3,744.5L876.9,744L876.1,747.5L877.1,749L880.4,749L881.5,752.1L881.3,754.1L876.2,752.6L874.7,751.1L874.2,749.4L874,746.1L875.2,740.7L875,739.2L873.9,737.4L876.8,728.7L877.9,728.1L879,728.8L881.8,734.6L887.3,731.4L891.6,725.5L892.1,722.6L891.8,717.1L888.8,707.1L884.9,700.7L879.2,696.4L867.6,691.1L867,690L867.2,688.8L870.3,684.9L877.6,672L880.7,669.3L886,667L889,664.6L901.2,660.1L903,660.1L906.3,662.1L907.6,661.7L908.4,660.5L908.6,657.4L911.8,655.1L918.2,646.5L919.9,641.8L920.4,636.8L921.1,635.1L929.6,626.7L935.4,624.6L940.3,620.3L949.6,621.5L954.7,623L956.4,622.8L959.1,621.2L959.6,620L959.2,619.2L955.2,617.3L952.8,614.2L952.7,612.5L956.3,605.6L957.3,599.5L964.1,593.7L968.9,591.2L973.4,590.3L987.4,593.9L990.5,596.3L993.5,601.1L995.6,602.9L998.6,604.3L1004.7,604.7L1007.4,605.6L1010.2,607.9L1015.7,615.1L1018.2,616.6L1021.4,617.1L1050.5,612.3L1105.2,591.9L1121.5,610.5L1139.1,660L1142.6,676.1L1147.2,683.5L1158.3,697.6L1159.3,700.6L1159.9,703L1160.4,711.1L1165.4,722.9L1165.7,732L1165,742.3L1166.7,751L1166.7,756.7L1167.9,759.5L1172.9,766.4L1176.3,774.2L1177.7,788.5L1176,819.1L1175.4,819.7L1177.4,828L1185.7,835.5L1187.9,839.3L1188.7,844.3L1191.3,848.6L1197.4,853.8L1206.1,866.8L1229,892.2L1231.6,893.1L1253.7,896L1268.9,900.7L1277.6,900.5L1283.6,898.7L1288.2,898.1L1291.3,898.7L1294.5,901L1296.5,903.8L1297.8,908.3L1297.9,917.4L1294.1,926L1293.4,933.7L1289.8,938.8L1289.9,941.9L1293.2,946.6L1301.2,943L1304.8,943.1L1308,944.4L1309.1,948.1L1306.7,958.7L1308.2,963.7L1309.7,973.5L1310.3,975.2L1312.2,975.8L1317.7,972.6L1320.8,971.7L1335.9,970L1344,969.7L1352.3,968.2L1356.2,966.5L1359.1,960L1362.3,957.9L1364.8,957.9L1371.6,960L1378.6,964.3L1379.7,963.8L1381.5,959.7L1382.5,958.9L1383.7,958.7L1390.6,960.3L1392,960.1L1393.8,958.2L1397,945.8L1400.7,943.8L1401.5,944.2L1403.6,947.8L1405.9,955.9L1406.5,960.9L1408.3,963.5L1410.2,964.1L1411.8,963.5L1415.4,958.2L1417.3,957.4L1420.4,958.9L1423.4,963.6L1424.6,964.3L1427.6,964.2L1432.5,962.3L1436,962.3L1437.1,962.9L1437.9,964.4L1438.2,966.7L1437.7,970.9L1438.8,974L1440.7,975.6L1447.5,978.9L1449.8,978.7L1453.4,975.1L1455.9,973.8L1469.9,974.1L1471.2,975.3L1472.1,979.9L1473.2,981L1480.2,982.8L1485.8,983.3L1490.9,986.1L1493.1,988L1495.3,988.9L1497.3,988.5L1498.7,986.5L1499.3,976.5L1501.7,974.5L1502.3,971.1L1503.3,970.8L1504,971.3L1503.6,972.8L1504.6,979L1503.3,979.3"/><path class="r line" d="M878.5,743.8L878.3,744.5L876.9,744L876.1,747.5L877.1,749L880.4,749L881.5,752.1L881.3,754.1L876.2,752.6L874.7,751.1L874.2,749.4L874,746.1L875.2,740.7L875,739.2L873.9,737.4L876.8,728.7L877.9,728.1L879,728.8L881.8,734.6L887.3,731.4L891.6,725.5L892.1,722.6L891.8,717.1L888.8,707.1L884.9,700.7L879.2,696.4L867.6,691.1L867,690L867.2,688.8L870.3,684.9L877.6,672L880.7,669.3L886,667L889,664.6L901.2,660.1L903,660.1L906.3,662.1L907.6,661.7L908.4,660.5L908.6,657.4L911.8,655.1L918.2,646.5L919.9,641.8L920.4,636.8L921.1,635.1L929.6,626.7L935.4,624.6L940.3,620.3L949.6,621.5L954.7,623L956.4,622.8L959.1,621.2L959.6,620L959.2,619.2L955.2,617.3L952.8,614.2L952.7,612.5L956.3,605.6L957.3,599.5L964.1,593.7L968.9,591.2L973.4,590.3L987.4,593.9L990.5,596.3L993.5,601.1L995.6,602.9L998.6,604.3L1004.7,604.7L1007.4,605.6L1010.2,607.9L1015.7,615.1L1018.2,616.6L1021.4,617.1L1050.5,612.3L1105.2,591.9L1121.5,610.5L1139.1,660L1142.6,676.1L1147.2,683.5L1158.3,697.6L1159.3,700.6L1159.9,703L1160.4,711.1L1165.4,722.9L1165.7,732L1165,742.3L1166.7,751L1166.7,756.7L1167.9,759.5L1172.9,766.4L1176.3,774.2L1177.7,788.5L1176,819.1L1175.4,819.7L1177.4,828L1185.7,835.5L1187.9,839.3L1188.7,844.3L1191.3,848.6L1197.4,853.8L1206.1,866.8L1229,892.2L1231.6,893.1L1253.7,896L1268.9,900.7L1277.6,900.5L1283.6,898.7L1288.2,898.1L1291.3,898.7L1294.5,901L1296.5,903.8L1297.8,908.3L1297.9,917.4L1294.1,926L1293.4,933.7L1289.8,938.8L1289.9,941.9L1293.2,946.6L1301.2,943L1304.8,943.1L1308,944.4L1309.1,948.1L1306.7,958.7L1308.2,963.7L1309.7,973.5L1310.3,975.2L1312.2,975.8L1317.7,972.6L1320.8,971.7L1335.9,970L1344,969.7L1352.3,968.2L1356.2,966.5L1359.1,960L1362.3,957.9L1364.8,957.9L1371.6,960L1378.6,964.3L1379.7,963.8L1381.5,959.7L1382.5,958.9L1383.7,958.7L1390.6,960.3L1392,960.1L1393.8,958.2L1397,945.8L1400.7,943.8L1401.5,944.2L1403.6,947.8L1405.9,955.9L1406.5,960.9L1408.3,963.5L1410.2,964.1L1411.8,963.5L1415.4,958.2L1417.3,957.4L1420.4,958.9L1423.4,963.6L1424.6,964.3L1427.6,964.2L1432.5,962.3L1436,962.3L1437.1,962.9L1437.9,964.4L1438.2,966.7L1437.7,970.9L1438.8,974L1440.7,975.6L1447.5,978.9L1449.8,978.7L1453.4,975.1L1455.9,973.8L1469.9,974.1L1471.2,975.3L1472.1,979.9L1473.2,981L1480.2,982.8L1485.8,983.3L1490.9,986.1L1493.1,988L1495.3,988.9L1497.3,988.5L1498.7,986.5L1499.3,976.5L1501.7,974.5L1502.3,971.1L1503.3,970.8L1504,971.3L1503.6,972.8L1504.6,979L1503.3,979.3" style="stroke:var(--unpavediest)"/></g><g class="tags"><g class="tag" data-r="fastest" style="--c:var(--fastest)"><rect x="1395" y="640" width="62" height="25"/><text x="1404" y="657.5">33 km</text></g><g class="tag" data-r="shortest" style="--c:var(--shortest)"><rect x="985" y="690" width="62" height="25"/><text x="994" y="707.5">25 km</text></g><g class="tag" data-r="curviest" style="--c:var(--curviest)"><rect x="922" y="896" width="62" height="25"/><text x="931" y="913.5">26 km</text></g><g class="tag" data-r="unpavediest" style="--c:var(--unpavediest)"><rect x="1176" y="672" width="62" height="25"/><text x="1185" y="689.5">30 km</text></g></g><g><circle class="pin" cx="878.5" cy="743.8" r="10" fill="#1f9d4d"/><circle class="pin" cx="1503" cy="979" r="10" fill="#180e08"/></g><text x="856" y="786" class="town" text-anchor="start">La Roche-en-Ardenne</text><text x="1503" y="1018" class="town" text-anchor="middle">Houffalize</text><g class="puck"><circle r="15" fill="#fff" stroke="#180e08" stroke-width="1.5"/><path d="M0-9 7 8 0 4-7 8Z" fill="#1673e6"/></g></svg>
+    </div>
+    <div class="hero-block">
+      <h1><span data-i18n="hero.1">Same start.</span> <span data-i18n="hero.2">Same finish.</span> <span data-i18n="hero.3">Pick your road.</span></h1>
+      <p class="lede" data-i18n="hero.p">TrackHound sends you down small roads, farm tracks and dirt on purpose. Routes are worked out on your phone, so it carries on when the signal stops.</p>
+      <div class="stores"><a class="store-a" href="https://apps.apple.com/app/apple-store/id6762570002?pt=617157&amp;ct=web-hero&amp;mt=8"><img src="/assets/trackhound/app-store.svg" width="162" height="54" alt="Download TrackHound on the App Store" data-i18n-attr="alt:store.apple"></a><a class="store-g" href="/trackhound/android/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#3DDC84" stroke-width="1.8"/><path d="M12 6.2v6.6M9.2 10.2 12 13l2.8-2.8M10.5 18.6h3" fill="none" stroke="#3DDC84" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span data-i18n="store.android">Android test on</span><b>Google Play</b></span></a></div>
+      <p class="hero-note" data-i18n="hero.note">Free turn-by-turn and CarPlay with the Basic style.</p>
+    </div>
+  </div>
+  <fieldset class="strip">
+    <legend class="sr" data-i18n="strip.legend">Choose a route style to draw it on the map</legend>
+    <div class="strip-in">
+      <label class="opt" style="--c:var(--shortest)"><input type="radio" name="style" value="shortest"><span class="o"><i></i><b data-i18n="r.shortest">Shortest</b><em>25<small>km</small>24<small>min</small></em></span></label>
+      <label class="opt" style="--c:var(--fastest)"><input type="radio" name="style" value="fastest"><span class="o"><i></i><b data-i18n="r.fastest">Fastest</b><em>33<small>km</small>22<small>min</small></em></span></label>
+      <label class="opt" style="--c:var(--curviest)"><input type="radio" name="style" value="curviest"><span class="o"><i></i><b data-i18n="r.curviest">Curviest</b><em>26<small>km</small>26<small>min</small></em></span></label>
+      <label class="opt" style="--c:var(--unpavediest)"><input type="radio" name="style" value="unpavediest"><span class="o"><i></i><b data-i18n="r.unpavediest">Unpavediest</b><em>30<small>km</small>25<small>min</small></em></span></label>
+      <label class="opt all"><input type="radio" name="style" value="all" checked><span class="o"><i><u style="--c:var(--shortest)"></u><u style="--c:var(--fastest)"></u><u style="--c:var(--curviest)"></u><u style="--c:var(--unpavediest)"></u></i><b data-i18n="r.all">Compare all</b><em data-i18n="r.sum">4 routes,<br>25 to 33 km</em></span></label>
+    </div>
+  </fieldset>
+  <div class="cap"><div class="wrap">
+    <div aria-live="polite">
+      <p data-say="all" data-i18n="say.all">Four styles, four different roads. The quickest is also the longest.</p>
+      <p data-say="shortest" hidden data-i18n="say.shortest">The least distance, whatever the surface.</p>
+      <p data-say="fastest" hidden data-i18n="say.fastest">Up to the motorway and down again. Fine when you just have to be there.</p>
+      <p data-say="curviest" hidden data-i18n="say.curviest">Paved bends along the Ourthe, and no motorway.</p>
+      <p data-say="unpavediest" hidden data-i18n="say.unpavediest">Narrow and quiet first, with gravel and farm tracks wherever they exist.</p>
+    </div>
+    <p data-i18n="strip.src">La Roche-en-Ardenne to Houffalize by motorcycle. Distances and times from the app.</p>
+  </div></div>
+</section>
+<div class="neat" aria-hidden="true"></div>
+
+<section class="sec night">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="i.h">Then it turns into an instrument</h2>
+      <p class="lede" data-i18n="i.p">Big arrow, big number, one glance. A rally roadbook for the bars or the dash, upright or sideways, with a moving map one tap away.</p>
+    </div>
+    <div class="dash" tabindex="0" role="group" aria-label="Roadbook, landscape" data-i18n-attr="aria-label:a.dash"><img src="/assets/trackhound/shots/landscape.webp" width="2000" height="921" loading="lazy" alt="TrackHound roadbook in landscape: next turn in 1.1 km at a roundabout, route heading 221 degrees and on course, ground speed 41 KPH" data-i18n-attr="alt:i.alt"></div>
+    <div class="reads" tabindex="0" role="group" aria-label="Roadbook, upright" data-i18n-attr="aria-label:a.reads">
+      <figure data-vid>
+        <div class="screen"><video data-loop muted loop playsinline preload="none" poster="/assets/trackhound/shots/cockpit-poster.webp" width="886" height="1920" aria-label="Roadbook during a ride through La Roche-en-Ardenne" data-i18n-attr="aria-label:a.vid"><source src="/assets/trackhound/shots/cockpit.mp4" type="video/mp4"></video></div>
+        <figcaption><h3 data-i18n="i1.t">Turns blink at the edge</h3><p data-i18n="i1.p">The side of the screen flashes like an indicator before you turn, so you see it without looking for it.</p><button class="vid-btn" type="button" hidden><span class="go" data-i18n="v.go">Play the clip</span><span class="halt" data-i18n="v.no">Pause</span></button></figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="/assets/trackhound/shots/overspeed.webp" width="720" height="1564" loading="lazy" alt="Speed tile showing 70 KPH in red next to a 50 limit sign, with a red border around the screen" data-i18n-attr="alt:i2.alt"></div>
+        <figcaption><h3 data-i18n="i2.t">Over the limit, it goes red</h3><p data-i18n="i2.p">The speed limit sits next to your speed. Go past it and the whole border tells you.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="screen"><img src="/assets/trackhound/shots/compass.webp" width="720" height="1564" loading="lazy" alt="Compass Mode: an arrow and 10.2 km to the destination, with ground speed 41 KPH and an attitude tile below" data-i18n-attr="alt:i3.alt"></div>
+        <figcaption><h3 data-i18n="i3.t">Compass Mode</h3><p data-i18n="i3.p">No route at all. Only the direction and the distance to where you are going, and the way there is up to you.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <h2 data-i18n="o.h">The signal stops. You ride on.</h2>
+      <div style="height:22px"></div>
+      <p class="lede" data-i18n="o.p">Download a region once and your phone does the routing itself, even in airplane mode. The map along a route is saved when you plan it. There are close to 500 regions to pick from, all of them free to download.</p>
+      <table class="packs">
+        <caption class="sr" data-i18n="p.cap">Download size of a few regions</caption>
+        <tbody>
+        <tr><th scope="row" data-i18n="p.ice">Iceland</th><td aria-hidden="true"><i style="--w:1.6%"></i></td><td>46 MB</td></tr>
+        <tr><th scope="row" data-i18n="p.utah">Utah</th><td aria-hidden="true"><i style="--w:17.1%"></i></td><td>487 MB</td></tr>
+        <tr><th scope="row" data-i18n="p.scot">Scotland</th><td aria-hidden="true"><i style="--w:33.6%"></i></td><td>958 MB</td></tr>
+        <tr><th scope="row" data-i18n="p.lux">Luxembourg</th><td aria-hidden="true"><i style="--w:38.6%"></i></td><td>1.1 GB</td></tr>
+        <tr><th scope="row" data-i18n="p.be">Belgium</th><td aria-hidden="true"><i style="--w:100.0%"></i></td><td>2.8 GB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="shot list"><div><img src="/assets/trackhound/shots/regions.webp" width="720" height="1564" loading="lazy" alt="Offline maps screen listing regions by continent" data-i18n-attr="alt:o.alt"></div></div>
+  </div>
+</section>
+<div class="neat" aria-hidden="true"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="k.h">What the hound can do</h2>
+      <p class="lede" data-i18n="k.p">Everything below is in the app today. Most of it is free.</p>
+    </div>
+    <div class="reads trio" tabindex="0" role="group" aria-label="Planning screens" data-i18n-attr="aria-label:a.trio">
+      <figure><div class="screen"><img src="/assets/trackhound/shots/route.webp" width="720" height="1564" loading="lazy" alt="Route from La Roche-en-Ardenne to Chamonix, 754 km" data-i18n-attr="alt:t1.alt"></div><figcaption><h3 data-i18n="t1.t">Go far</h3><p data-i18n="t1.p">The Ardennes to Mont Blanc in one line, 754 km on small roads, worked out on the phone.</p></figcaption></figure>
+      <figure><div class="screen"><img src="/assets/trackhound/shots/stops.webp" width="720" height="1564" loading="lazy" alt="Route with three stops between La Roche-en-Ardenne and Bastogne" data-i18n-attr="alt:t2.alt"></div><figcaption><h3 data-i18n="t2.t">Chain the stops</h3><p data-i18n="t2.p">Long press the map to add one, then drag them into the order you want.</p></figcaption></figure>
+      <figure><div class="screen"><img src="/assets/trackhound/shots/loop.webp" width="720" height="1564" loading="lazy" alt="A 14 km bicycle loop starting and ending in La Roche-en-Ardenne" data-i18n-attr="alt:t3.alt"></div><figcaption><h3 data-i18n="t3.t">Or just go round</h3><p data-i18n="t3.p">Free afternoon, no destination. Set a distance and it draws a loop from where you are.</p></figcaption></figure>
+    </div>
+    <h3 class="grp" data-i18n="grp.f">In the free app</h3>
+    <ul class="key">
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="8" width="28" height="18"/><path d="M9 32h16"/><path class="f" d="M10 22c4-1 4-9 9-9 2 0 3 1 5 1"/></svg><h3 data-i18n="k1.t">CarPlay</h3><p data-i18n="k1.p">The moving map, the next turn and instrument tiles on your car screen, plus a card on the Dashboard.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 27 12 13l9 8 9-14"/><circle class="f" cx="12" cy="13" r="3"/><circle class="f" cx="21" cy="21" r="3"/></svg><h3 data-i18n="k4.t">As many stops as you like</h3><p data-i18n="k4.p">Long press the map to drop a stop, drag it to another place in the list, and the route follows.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M8 4h13l6 6v20H8zM21 4v6h6"/><path class="f" d="M12 25c3-7 6 1 11-8"/></svg><h3 data-i18n="k5.t">GPX export</h3><p data-i18n="k5.p">Share a planned route as a GPX file, or load it on another GPS. Importing GPX files is part of Pro.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 30V6h12v24M4 30h18M7 14h12"/><path class="f" d="M19 17h4v8a2.500 2.500 0 0 0 5 0V12l-5-5"/></svg><h3 data-i18n="k7.t">Fuel and rest stops</h3><p data-i18n="k7.p">Tell it your range and it suggests fuel, charging, food or coffee along the way, before you need it.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 28C10 28 8 14 16 14s6 8 14-6"/><circle class="f" cx="25" cy="25" r="5"/></svg><h3 data-i18n="k9.t">Trip Log</h3><p data-i18n="k9.p">Record any ride, with or without a route. It stays on your phone.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="9" y="9" width="16" height="16" rx="4"/><path d="M12 9V3h10v6M12 25v6h10v-6"/><path class="f" d="M11 17h3l2-4 2 7 2-3h3"/></svg><h3 data-i18n="k10.t">Apple Watch</h3><p data-i18n="k10.p">Start and stop a ride from your wrist, with live heart rate and calories.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="8" cy="24" r="5"/><circle cx="26" cy="24" r="5"/><path class="f" d="m8 24 5-9h8l5 9M13 15l6 9M21 15l-1-5h5"/></svg><h3 data-i18n="k12.t">Six ways to travel</h3><p data-i18n="k12.p">Motorcycle, car or 4x4, truck, bicycle, e-scooter or on foot. Each one gets its own kind of route.</p></li>
+    </ul>
+    <h3 class="grp" data-i18n="grp.p">With Pro</h3>
+    <ul class="key">
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 28C6 8 28 26 28 6"/><path class="f" d="M6 28C20 28 10 6 28 6"/><circle cx="6" cy="28" r="2.4"/><circle cx="28" cy="6" r="2.4"/></svg><h3 data-i18n="k2.t">Compare all</h3><p data-i18n="k2.p">Every style on the map at once, each in its own colour, with distance and time side by side.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path class="f" d="M17 29C2 26 4 6 17 6c14 0 15 18 4 22"/><path d="m26 31-5-3 2-5"/><circle cx="17" cy="29" r="2.4"/></svg><h3 data-i18n="k3.t">Loops</h3><p data-i18n="k3.p">Set a distance and get a round trip back to your own front door. Drawing one is free, riding it is Pro.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26c6 0 5-12 12-12s6 10 14 8"/><circle class="f" cx="16" cy="14" r="3.4"/><path d="M16 6v3M12.500 8.500 16 5l3.500 3.500"/></svg><h3 data-i18n="k6.t">Track editor</h3><p data-i18n="k6.p">Open somebody else’s GPX track and fix it. Drag a point and the line keeps to the shape that was really ridden.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M12 4 5 30M22 4l7 26"/><path class="f" d="M17 6v5M17 15v5M17 24v5"/></svg><h3 data-i18n="k8.t">Live traffic</h3><p data-i18n="k8.p">Slow, heavy and closed stretches are dashed onto your route when you do have signal.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 9h24M5 17h24M5 25h24"/><circle class="f" cx="12" cy="9" r="3" /><circle class="f" cx="22" cy="17" r="3"/><circle class="f" cx="15" cy="25" r="3"/></svg><h3 data-i18n="k11.t">Your own route style</h3><p data-i18n="k11.p">Turn motorways, tolls and dirt up or down, then save the mix under your own name.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="plans" style="padding-top:0">
+  <div class="wrap">
+    <div class="plans">
+      <div class="plan">
+        <h2 class="big" data-i18n="f.h">Free</h2>
+        <p data-i18n="f.s">The Basic style takes you anywhere, turn by turn.</p>
+        <ul>
+          <li data-i18n="f1">Turn-by-turn navigation on iPhone and CarPlay</li>
+          <li data-i18n="f2">Every offline region</li>
+          <li data-i18n="f3">All vehicles</li>
+          <li data-i18n="f4">GPX export</li>
+          <li data-i18n="f5">No account and no ads</li>
+        </ul>
+        <div class="plan-end stores"><a class="store-a" href="https://apps.apple.com/app/apple-store/id6762570002?pt=617157&amp;ct=web-cta&amp;mt=8"><img src="/assets/trackhound/app-store.svg" width="162" height="54" alt="Download TrackHound on the App Store" data-i18n-attr="alt:store.apple"></a></div>
+      </div>
+      <div class="plan">
+        <h2 class="big">Pro</h2>
+        <p data-i18n="g.s">For the roads this app was made for. Monthly, yearly or once. The yearly plan starts with 14 days free.</p>
+        <ul>
+          <li data-i18n="g1">Shortest, Fastest, Curviest and Unpavediest</li>
+          <li data-i18n="g2">Compare all, and your own saved styles</li>
+          <li data-i18n="g3">Ride, save and export loops</li>
+          <li data-i18n="g4">GPX import and the track editor</li>
+          <li data-i18n="g5">Live traffic on your route</li>
+        </ul>
+        <p class="plan-end" data-i18n="g.e">Install it for free first. You choose a plan inside the app, or never.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="support" style="padding-top:0">
+  <div class="wrap two" style="align-items:start">
+    <div>
+      <h2 data-i18n="q.h">Stuck? Ask the person who built it.</h2>
+      <div style="height:22px"></div>
+      <p class="lede" data-i18n="q.p">I make TrackHound on my own, so your email lands with me. Tell me where you were riding and what the route did, and I can usually reproduce it.</p>
+      <p style="margin-top:26px"><a class="btn" href="mailto:michel@trackhoundapp.com?subject=TrackHound">michel@trackhoundapp.com</a></p>
+    </div>
+    <div class="faq">
+      <details open><summary data-i18n="q1.q">Does it really work without signal?</summary><p data-i18n="q1.a">Yes, once the region is on your phone. Routing, turn-by-turn and GPS all run on the device. Live traffic and some address searches still need a connection.</p></details>
+      <details><summary data-i18n="q2.q">Which region do I need?</summary><p data-i18n="q2.a">The one you start in, plus each region the route passes through. If you ride across a border, download both sides.</p></details>
+      <details><summary data-i18n="q3.q">Does Unpavediest send me onto private land?</summary><p data-i18n="q3.a">It follows the access rules in the map data, and that data is made by volunteers. Signs on the spot always win, and so does your own judgement.</p></details>
+      <details><summary data-i18n="q4.q">Which iPhone do I need?</summary><p data-i18n="q4.a">Any iPhone on iOS 18.6 or later. On Android the app is in a closed test, and <a href="/trackhound/android/">you can join it</a>.</p></details>
+      <details><summary data-i18n="q5.q">What do you know about where I ride?</summary><p data-i18n="q5.a">Nothing. Routes, trips and favourites stay on your phone. The <a href="/trackhound/privacy/">privacy policy</a> lists each service the app talks to.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end night">
+  <picture><source media="(max-width: 860px)" srcset="/assets/trackhound/map/map-dark-phone.webp"><img src="/assets/trackhound/map/map-dark-desk.webp" alt="" loading="lazy" width="2550" height="1598"></picture>
+  <div class="wrap">
+    <h2 data-i18n="e.h">Routes for the roads less taken.</h2>
+    <p class="lede" data-i18n="e.p">Download your region tonight. Get lost on purpose this weekend.</p>
+    <div class="stores"><a class="store-a" href="https://apps.apple.com/app/apple-store/id6762570002?pt=617157&amp;ct=web-cta&amp;mt=8"><img src="/assets/trackhound/app-store.svg" width="162" height="54" alt="Download TrackHound on the App Store" data-i18n-attr="alt:store.apple"></a><a class="store-g" href="/trackhound/android/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#3DDC84" stroke-width="1.8"/><path d="M12 6.2v6.6M9.2 10.2 12 13l2.8-2.8M10.5 18.6h3" fill="none" stroke="#3DDC84" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span data-i18n="store.android">Android test on</span><b>Google Play</b></span></a></div>
+  </div>
+</section>
+</main>
+<div class="neat" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="/assets/trackhound/icon-192.webp" width="60" height="60" alt="" loading="lazy">
+      <p data-i18n="foot.what">Navigation for small roads, farm tracks and dirt. Built by one person, Michel Storms, in Belgium.</p>
+    </div>
+    <div>
+      <h2 data-i18n="foot.app">The app</h2>
+      <ul>
+        <li><a href="/trackhound/">TrackHound</a></li>
+        <li><a href="/trackhound/android/">Android</a></li>
         <li><a href="/trackhound/roadmap/" data-i18n="nav.roadmap">Roadmap</a></li>
+        <li><a href="/trackhound/press/" data-i18n="nav.press">Press</a></li>
       </ul>
     </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-content">
-      <img class="hero-icon" src="../assets/apps/trackhound/icon.png" alt="TrackHound app icon" data-i18n-attr="alt:hero.icon_alt">
-      <span class="hero-label" data-i18n="hero.label">Offline Navigation</span>
-      <h1>TrackHound</h1>
-      <p data-i18n="hero.subtitle">One offline nav engine, tuned to how you actually drive or ride. Pick Fastest for the commute, Curviest for Sunday roads, or Unpavediest for dirt and gravel &mdash; then make it your own. Routing runs entirely on your phone, so it keeps working with no signal.</p>
-      <div class="hero-buttons">
-        <a class="mas-badge" href="https://apps.apple.com/app/apple-store/id6762570002?pt=617157&amp;ct=web-hero&amp;mt=8" aria-label="Download TrackHound on the App Store" data-i18n-attr="aria-label:hero.badge_aria">
-          <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download on the App Store" data-i18n-attr="alt:hero.badge_alt">
-        </a>
-        <a class="play-badge" href="/trackhound/android/" aria-label="On Android? Join the closed test on Google Play" data-i18n-attr="aria-label:hero.android_aria">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#3DDC84" stroke-width="1.8"/><rect x="10" y="18.2" width="4" height="1.4" rx="0.7" fill="#3DDC84"/><path d="M12 6.2v6.6M9.2 10.2 12 13l2.8-2.8" fill="none" stroke="#3DDC84" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span><span class="play-small" data-i18n="hero.android_small">Android test on</span><span class="play-big">Google Play</span></span>
-        </a>
-      </div>
-      <p class="hero-note" data-i18n="hero.note">Now on the App Store for iPhone and CarPlay &mdash; route planning is free.</p>
+    <div>
+      <h2 data-i18n="foot.help">Help</h2>
+      <ul>
+        <li><a href="/trackhound/#support" data-i18n="foot.support">Questions and support</a></li>
+        <li><a href="mailto:michel@trackhoundapp.com" data-i18n="foot.mail">Email me</a></li>
+        <li><a href="https://michelstorms.com/">michelstorms.com</a></li>
+        <li><a href="https://michelstorms.com/apps.html" data-i18n="foot.more">My other apps</a></li>
+      </ul>
     </div>
-  </section>
-
-  <!-- Screenshot Showcase -->
-  <section class="showcase">
-    <div class="container">
-      <img src="../assets/apps/trackhound/composite_promo.jpg" alt="TrackHound — route on the map, the route-style picker, and the turn-by-turn roadbook" data-i18n-attr="alt:showcase.alt">
+    <div>
+      <h2 data-i18n="foot.legal">Legal</h2>
+      <ul>
+        <li><a href="/trackhound/privacy/" data-i18n="foot.privacy">Privacy Policy</a></li>
+        <li><a href="/trackhound/terms/" data-i18n="foot.terms">Terms of Use</a></li>
+        <li><a href="/trackhound/license/" data-i18n="foot.license">License Agreement</a></li>
+        <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-i18n="foot.eula">Apple's standard EULA</a></li>
+      </ul>
     </div>
-  </section>
-
-  <!-- Features -->
-  <section class="features">
-    <div class="container">
-      <div class="features-header">
-        <span class="section-label" data-i18n="features.label">Features</span>
-        <h2 class="section-title" data-i18n="features.title">Built to fit how you drive/ride/cycle</h2>
-        <p class="section-subtitle" data-i18n="features.subtitle">On-device routing, offline maps, and four route styles you can tune to any ride &mdash; no account, no server.</p>
-      </div>
-      <div class="features-grid">
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M9 18h6"/></svg>
-          </div>
-          <h3 data-i18n="features.f1.title">On-Device Routing</h3>
-          <p data-i18n="features.f1.desc">A full Valhalla routing engine runs on your phone. No backend, no tracking &mdash; routes calculate locally, even in airplane mode.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-          </div>
-          <h3 data-i18n="features.f2.title">Offline Maps</h3>
-          <p data-i18n="features.f2.desc">Download map regions from a worldwide catalogue &mdash; hundreds of them. Plan and navigate with zero signal once a region is on the phone.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 22 17 7"/></svg>
-          </div>
-          <h3 data-i18n="features.f3.title">Unpavediest Mode</h3>
-          <p data-i18n="features.f3.desc">One of four styles: it hunts for gravel, dirt, and farm tracks and biases hard toward narrow, traffic-free roads &mdash; for when you want off the main drag.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-          </div>
-          <h3 data-i18n="features.f4.title">Four Route Styles</h3>
-          <p data-i18n="features.f4.desc">Switch between Shortest, Fastest, Curviest, and Unpavediest with a tap &mdash; same start and end, four very different rides.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
-          <h3 data-i18n="features.f5.title">Compare on the Map</h3>
-          <p data-i18n="features.f5.desc">Run all four presets at once and see them overlaid side by side, colour-coded, so you can pick the line you actually want before you leave.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-          </div>
-          <h3 data-i18n="features.f6.title">Roadbook &amp; Live Map</h3>
-          <p data-i18n="features.f6.desc">Two full-screen turn-by-turn modes: a rally-style roadbook with a heading compass, or a moving map that follows you with speed, ETA, and the speed limit on-screen.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-          </div>
-          <h3 data-i18n="features.f7.title">Loop Generator</h3>
-          <p data-i18n="features.f7.desc">Set a target distance and TrackHound builds a round-trip loop that brings you back to where you started &mdash; ideal for a free afternoon.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </div>
-          <h3 data-i18n="features.f8.title">GPX Import &amp; Export</h3>
-          <p data-i18n="features.f8.desc">Bring in tracks from elsewhere or export your planned route as GPX to share it or load it onto a dedicated GPS.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 17l1.5-5.5A2 2 0 0 1 8.4 10h7.2a2 2 0 0 1 1.9 1.5L19 17"/><path d="M3 17h18v2a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
-          </div>
-          <h3 data-i18n="features.f9.title">CarPlay</h3>
-          <p data-i18n="features.f9.desc">TrackHound's moving map, maneuver card, and instrument tiles run on your car's screen: speed with the limit sign, heading, attitude, and altitude, plus a live Dashboard card. Turn-by-turn on CarPlay needs Pro.</p>
-        </div>
-
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 18c4.5 0 4-9 8.5-9s4 6 8.5 6"/><circle cx="11.5" cy="9" r="2.4"/></svg>
-          </div>
-          <h3 data-i18n="features.f10.title">Track Editor</h3>
-          <p data-i18n="features.f10.desc">Open a GPX track and reshape it. Drag a point and it snaps to the shape you actually rode instead of re-routing around it, and the edited track shares straight out of the app.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M10 6V3.5h4V6"/><path d="M10 18v2.5h4V18"/><path d="M12 10v2.4l1.6 1"/></svg>
-          </div>
-          <h3 data-i18n="features.f11.title">Apple Watch</h3>
-          <p data-i18n="features.f11.desc">Start and stop a ride from your wrist, with live heart rate and calories as you go. The trip lands in the Trip Log on your phone, and counts towards Fitness if you turn on Apple Health.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Route Styles -->
-  <section class="styles">
-    <div class="container">
-      <div class="features-header" style="margin-bottom: 40px;">
-        <span class="section-label" data-i18n="routes.label">One route, four characters</span>
-        <h2 class="section-title" data-i18n="routes.title">Pick how you want to get there</h2>
-      </div>
-      <div class="styles-grid">
-        <div class="style-card">
-          <span class="badge" data-i18n="routes.shortest.badge">Shortest</span>
-          <h3 data-i18n="routes.shortest.title">Shortest</h3>
-          <p data-i18n="routes.shortest.desc">The absolute shortest legal path between two points, whatever the surface &mdash; the no-nonsense baseline.</p>
-        </div>
-        <div class="style-card">
-          <span class="badge" data-i18n="routes.fastest.badge">Fastest</span>
-          <h3 data-i18n="routes.fastest.title">Fastest</h3>
-          <p data-i18n="routes.fastest.desc">Optimised for time, with motorways allowed &mdash; for when you just need to be somewhere.</p>
-        </div>
-        <div class="style-card">
-          <span class="badge" data-i18n="routes.curviest.badge">Curviest</span>
-          <h3 data-i18n="routes.curviest.title">Curviest</h3>
-          <p data-i18n="routes.curviest.desc">Twisty paved back-roads and no motorway &mdash; the Sunday-ride preset for supermoto and sport riders.</p>
-        </div>
-        <div class="style-card">
-          <span class="badge" data-i18n="routes.unpavediest.badge">Unpavediest</span>
-          <h3 data-i18n="routes.unpavediest.title">Unpavediest</h3>
-          <p data-i18n="routes.unpavediest.desc">Gravel, dirt, and farm tracks wherever they exist &mdash; one of the four styles, a tap away.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta">
-    <div class="container">
-      <span class="section-label" data-i18n="cta.label">Get TrackHound</span>
-      <h2 class="section-title" data-i18n="cta.title">One nav for every kind of ride</h2>
-      <p class="section-subtitle" data-i18n="cta.subtitle">On the App Store for iPhone and CarPlay. Route planning is free; TrackHound Pro adds turn-by-turn. Made for everyday drives, motorcycle and bike rides, 4x4, and gravel.</p>
-      <div class="hero-buttons">
-        <a class="mas-badge" href="https://apps.apple.com/app/apple-store/id6762570002?pt=617157&amp;ct=web-cta&amp;mt=8" aria-label="Download TrackHound on the App Store" data-i18n-attr="aria-label:cta.badge_aria">
-          <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download on the App Store" data-i18n-attr="alt:cta.badge_alt">
-        </a>
-        <a class="play-badge" href="/trackhound/android/" aria-label="On Android? Join the closed test on Google Play" data-i18n-attr="aria-label:cta.android_aria">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#3DDC84" stroke-width="1.8"/><rect x="10" y="18.2" width="4" height="1.4" rx="0.7" fill="#3DDC84"/><path d="M12 6.2v6.6M9.2 10.2 12 13l2.8-2.8" fill="none" stroke="#3DDC84" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span><span class="play-small" data-i18n="cta.android_small">Android test on</span><span class="play-big">Google Play</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-inner">
-      <p>&copy; 2021&ndash;2026 Michel Storms. All rights reserved.</p>
-      <div class="legal-links">
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-i18n="footer.terms">Terms of Service</a>
-        <a href="https://michelstorms.com/trackhound/license/" data-i18n="footer.license">License Agreement</a>
-        <a href="https://michelstorms.com/trackhound/privacy/" data-i18n="footer.privacy">Privacy Policy</a>
-      </div>
-      <p><a href="mailto:michelstorms@icloud.com">michelstorms@icloud.com</a></p>
-      <p class="footer-attribution">Android and Google Play are trademarks of Google LLC.</p>
-    </div>
-  </footer>
-
-  <!-- i18n -->
-  <script>
-  window.I18N_STRINGS = {
-    nl: {
-      "meta.title": "TrackHound — Aanpasbare offline navigatie voor elke rit",
-      "meta.description": "TrackHound is aanpasbare, offline navigatie voor dagelijkse ritten, motor- en fietstochten, 4x4-trips, graveldetours en weekendlussen — vier routestijlen, routering op het toestel en downloadbare kaarten die ook zonder bereik werken.",
-      "nav.home": "Home",
-      "nav.apps": "Apps",
-      "nav.roadmap": "Roadmap",
-      "hero.icon_alt": "TrackHound app-icoon",
-      "hero.label": "Offline Navigatie",
-      "hero.subtitle": "Eén offline navigatie-engine, afgestemd op hoe jij écht rijdt. Kies Snelste voor het woon-werkverkeer, Bochtigste voor zondagswegen of Onverhard voor grind en aarde &mdash; en maak het daarna helemaal van jou. De routering draait volledig op je telefoon, dus werkt ook zonder bereik.",
-      "hero.badge_aria": "Download TrackHound in de App Store",
-      "hero.badge_alt": "Download in de App Store",
-      "hero.note": "Nu in de App Store voor iPhone en CarPlay &mdash; routes plannen is gratis.",
-      "hero.android_aria": "Op Android? Doe mee aan de gesloten test op Google Play",
-      "hero.android_small": "Android-test via",
-      "cta.android_aria": "Op Android? Doe mee aan de gesloten test op Google Play",
-      "cta.android_small": "Android-test via",
-      "showcase.alt": "TrackHound — route op de kaart, de routestijlkiezer en het bochtenboek",
-      "features.label": "Functies",
-      "features.title": "Gebouwd om te passen bij hoe jij rijdt",
-      "features.subtitle": "On-device routering, offline kaarten en vier routestijlen die je op elke rit kunt afstemmen &mdash; geen account, geen server.",
-      "features.f1.title": "On-Device Routering",
-      "features.f1.desc": "Een volledige Valhalla-routeringsmotor draait op je telefoon. Geen backend, geen tracking &mdash; routes worden lokaal berekend, zelfs in vliegtuigmodus.",
-      "features.f2.title": "Offline Kaarten",
-      "features.f2.desc": "Download kaartregio's uit een wereldwijde catalogus &mdash; honderden. Plan en navigeer zonder enig bereik zodra een regio op de telefoon staat.",
-      "features.f3.title": "Onverhard-modus",
-      "features.f3.desc": "Eén van de vier stijlen: speurt naar gravel, aarde en boerderijpaden en geeft sterk de voorkeur aan smalle, verkeersvrije wegen &mdash; voor als je van de hoofdweg af wilt.",
-      "features.f4.title": "Vier Routestijlen",
-      "features.f4.desc": "Schakel met een tik tussen Kortste, Snelste, Bochtigste en Onverhard &mdash; zelfde begin en einde, vier heel verschillende ritten.",
-      "features.f5.title": "Vergelijk op de Kaart",
-      "features.f5.desc": "Bereken alle vier presets tegelijk en zie ze kleurgecodeerd naast elkaar, zodat je de lijn kiest die je echt wilt voor je vertrekt.",
-      "features.f6.title": "Routeboek &amp; Live Kaart",
-      "features.f6.desc": "Twee volledig-scherm turn-by-turn modi: een rally-stijl routeboek met koerskompas, of een bewegende kaart die je volgt met snelheid, ETA en de snelheidslimiet in beeld.",
-      "features.f7.title": "Lus-generator",
-      "features.f7.desc": "Stel een doelafstand in en TrackHound bouwt een rondrit die je terugbrengt naar het startpunt &mdash; ideaal voor een vrije namiddag.",
-      "features.f8.title": "GPX Importeren &amp; Exporteren",
-      "features.f8.desc": "Importeer tracks van elders of exporteer je geplande route als GPX om te delen of te laden op een dedicated GPS.",
-      "features.f9.title": "CarPlay",
-      "features.f9.desc": "TrackHounds bewegende kaart, manoeuvrekaart en instrumenttegels draaien op het scherm van je auto: snelheid met limietbord, koers, houding en hoogte, plus een live Dashboard-kaart. Turn-by-turn op CarPlay vereist Pro.",
-      "features.f10.title": "Trackbewerker",
-      "features.f10.desc": "Open een GPX-track en pas hem aan. Sleep een punt en hij volgt de vorm die je echt gereden hebt in plaats van eromheen te routeren, en de bewerkte track deel je rechtstreeks vanuit de app.",
-      "features.f11.title": "Apple Watch",
-      "features.f11.desc": "Start en stop een rit vanaf je pols, met live hartslag en calorieën onderweg. De trip komt in het Triplogboek op je telefoon en telt mee voor Fitness als je Apple Health inschakelt.",
-      "routes.label": "Één route, vier karakters",
-      "routes.title": "Kies hoe je er wilt geraken",
-      "routes.shortest.badge": "Kortste",
-      "routes.shortest.title": "Kortste",
-      "routes.shortest.desc": "Het kortste legale pad tussen twee punten, ongeacht het oppervlak &mdash; de no-nonsense basislijn.",
-      "routes.fastest.badge": "Snelste",
-      "routes.fastest.title": "Snelste",
-      "routes.fastest.desc": "Geoptimaliseerd voor tijd, met snelwegen toegestaan &mdash; voor wanneer je gewoon ergens moet zijn.",
-      "routes.curviest.badge": "Bochtigste",
-      "routes.curviest.title": "Bochtigste",
-      "routes.curviest.desc": "Kronkelende verharde achterwegen zonder snelweg &mdash; de zondagsritpreset voor supermoto- en sportrijders.",
-      "routes.unpavediest.badge": "Onverhard",
-      "routes.unpavediest.title": "Onverhard",
-      "routes.unpavediest.desc": "Gravel, aarde en boerderijpaden waar ze bestaan &mdash; één van de vier stijlen, met één tik.",
-      "cta.label": "Haal TrackHound",
-      "cta.title": "Eén navigatie voor elke soort rit",
-      "cta.subtitle": "In de App Store voor iPhone en CarPlay. Routes plannen is gratis; TrackHound Pro voegt turn-by-turn toe. Gemaakt voor dagelijkse ritten, motor- en fietstochten, 4x4 en gravel.",
-      "cta.badge_aria": "Download TrackHound in de App Store",
-      "cta.badge_alt": "Download in de App Store",
-      "footer.terms": "Servicevoorwaarden",
-      "footer.license": "Licentieovereenkomst",
-      "footer.privacy": "Privacybeleid"
-    },
-    fr: {
-      "meta.title": "TrackHound — Navigation hors ligne personnalisable pour chaque trajet",
-      "meta.description": "TrackHound est une navigation hors ligne personnalisable pour les trajets quotidiens, les sorties moto et vélo, les virées 4x4, les détours gravel et les boucles du week-end — quatre styles d'itinéraire, calcul sur l'appareil et cartes téléchargeables qui fonctionnent sans réseau.",
-      "nav.home": "Accueil",
-      "nav.apps": "Apps",
-      "nav.roadmap": "Feuille de route",
-      "hero.icon_alt": "Icône de l'application TrackHound",
-      "hero.label": "Navigation Hors Ligne",
-      "hero.subtitle": "Un seul moteur de navigation hors ligne, réglé sur votre façon de conduire. Choisissez Plus rapide pour le trajet quotidien, Plus sinueux pour les routes du dimanche ou Non goudronné pour la terre et le gravier &mdash; puis personnalisez tout. Le calcul d'itinéraire s'exécute entièrement sur votre téléphone, sans réseau.",
-      "hero.badge_aria": "Télécharger TrackHound sur l'App Store",
-      "hero.badge_alt": "Télécharger sur l'App Store",
-      "hero.note": "Maintenant sur l'App Store pour iPhone et CarPlay &mdash; la planification d'itinéraires est gratuite.",
-      "hero.android_aria": "Sur Android ? Rejoignez le test fermé sur Google Play",
-      "hero.android_small": "Test Android sur",
-      "cta.android_aria": "Sur Android ? Rejoignez le test fermé sur Google Play",
-      "cta.android_small": "Test Android sur",
-      "showcase.alt": "TrackHound — itinéraire sur la carte, le sélecteur de style de route et le road book étape par étape",
-      "features.label": "Fonctionnalités",
-      "features.title": "Conçu pour s'adapter à votre conduite",
-      "features.subtitle": "Calcul d'itinéraire sur l'appareil, cartes hors ligne et quatre styles d'itinéraire réglables pour chaque sortie &mdash; sans compte, sans serveur.",
-      "features.f1.title": "Calcul Sur l'Appareil",
-      "features.f1.desc": "Un moteur de routage Valhalla complet tourne sur votre téléphone. Pas de backend, pas de suivi &mdash; les itinéraires sont calculés localement, même en mode avion.",
-      "features.f2.title": "Cartes Hors Ligne",
-      "features.f2.desc": "Téléchargez des régions cartographiques depuis un catalogue mondial &mdash; des centaines. Planifiez et naviguez sans réseau une fois la région sur le téléphone.",
-      "features.f3.title": "Mode Non Goudronné",
-      "features.f3.desc": "L'un des quatre styles : il recherche le gravier, la terre et les chemins agricoles en privilégiant fortement les routes étroites et sans trafic &mdash; pour quand vous voulez quitter la grande route.",
-      "features.f4.title": "Quatre Styles d'Itinéraire",
-      "features.f4.desc": "Passez d'un mode à l'autre en une touche : Plus court, Plus rapide, Plus sinueux et Non goudronné &mdash; même départ et arrivée, quatre trajets très différents.",
-      "features.f5.title": "Comparer sur la Carte",
-      "features.f5.desc": "Calculez les quatre préréglages en même temps et visualisez-les côte à côte avec un code couleur, pour choisir la ligne que vous voulez avant de partir.",
-      "features.f6.title": "Road Book &amp; Carte Live",
-      "features.f6.desc": "Deux modes plein écran de guidage virage par virage : un road book façon rallye avec boussole de cap, ou une carte mobile qui vous suit avec vitesse, ETA et limite de vitesse à l'écran.",
-      "features.f7.title": "Générateur de Boucle",
-      "features.f7.desc": "Définissez une distance cible et TrackHound crée une boucle aller-retour qui vous ramène à votre point de départ &mdash; idéal pour un après-midi libre.",
-      "features.f8.title": "Import &amp; Export GPX",
-      "features.f8.desc": "Importez des traces depuis d'autres sources ou exportez votre itinéraire planifié en GPX pour le partager ou le charger sur un GPS dédié.",
-      "features.f9.title": "CarPlay",
-      "features.f9.desc": "La carte animée de TrackHound, la carte de manœuvre et les tuiles d'instruments s'affichent sur l'écran de votre voiture : vitesse avec panneau de limite, cap, attitude et altitude, plus une carte Dashboard en direct. Le guidage détaillé sur CarPlay nécessite Pro.",
-      "features.f10.title": "Éditeur de traces",
-      "features.f10.desc": "Ouvrez une trace GPX et remodelez-la. Déplacez un point et la trace épouse la forme que vous avez réellement roulée au lieu de la contourner, et la trace modifiée se partage directement depuis l'app.",
-      "features.f11.title": "Apple Watch",
-      "features.f11.desc": "Démarrez et arrêtez une sortie depuis votre poignet, avec fréquence cardiaque et calories en direct. Le trajet arrive dans le journal de trajets sur votre téléphone et compte pour Fitness si vous activez Apple Health.",
-      "routes.label": "Un itinéraire, quatre caractères",
-      "routes.title": "Choisissez comment vous voulez y aller",
-      "routes.shortest.badge": "Plus court",
-      "routes.shortest.title": "Plus court",
-      "routes.shortest.desc": "Le chemin légal le plus court entre deux points, quelle que soit la surface &mdash; la référence sans fioritures.",
-      "routes.fastest.badge": "Plus rapide",
-      "routes.fastest.title": "Plus rapide",
-      "routes.fastest.desc": "Optimisé pour le temps, avec les autoroutes autorisées &mdash; pour quand vous devez juste être quelque part.",
-      "routes.curviest.badge": "Plus sinueux",
-      "routes.curviest.title": "Plus sinueux",
-      "routes.curviest.desc": "Routes secondaires goudronnées et sinueuses sans autoroute &mdash; le préréglage balade du dimanche pour les supermoto et les sportifs.",
-      "routes.unpavediest.badge": "Non goudronné",
-      "routes.unpavediest.title": "Non goudronné",
-      "routes.unpavediest.desc": "Gravier, terre et chemins agricoles partout où ils existent &mdash; l'un des quatre styles, à portée de tap.",
-      "cta.label": "Obtenir TrackHound",
-      "cta.title": "Une navigation pour chaque type de trajet",
-      "cta.subtitle": "Sur l'App Store pour iPhone et CarPlay. La planification d'itinéraires est gratuite ; TrackHound Pro ajoute le guidage virage par virage. Conçu pour les trajets quotidiens, les sorties moto et vélo, le 4x4 et le gravel.",
-      "cta.badge_aria": "Télécharger TrackHound sur l'App Store",
-      "cta.badge_alt": "Télécharger sur l'App Store",
-      "footer.terms": "Conditions d'utilisation",
-      "footer.license": "Contrat de licence",
-      "footer.privacy": "Politique de confidentialité"
-    }
-  };
-  </script>
-  <script>
-  // Campaign attribution. A link of the form https://trackhoundapp.com/?s=<token>
-  // rewrites the App Store button's ct= value to that token, so an install can be
-  // traced back to the post or placement that sent the visitor. Without ?s= the
-  // static token in the markup stands (web-hero, web-cta). Token registry and
-  // naming rules live in Docs/campaign-tokens.md in the app repo.
-  (function () {
-    try {
-      var s = new URLSearchParams(window.location.search).get('s');
-      if (!s || !/^[a-z0-9][a-z0-9-]{0,29}$/.test(s)) return;
-      document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
-        var u = new URL(a.href);
-        u.searchParams.set('ct', s);
-        a.href = u.toString();
-      });
-    } catch (e) { /* leave the static token in place */ }
-  })();
-  </script>
-  <script src="/assets/i18n.js"></script>
-
+  </div>
+  <div class="wrap foot-end">
+    <p>&copy; 2021-2026 Michel Storms. <span data-i18n="foot.rights">All rights reserved.</span></p>
+    <p data-i18n="foot.map">Map data &copy; OpenStreetMap contributors. Relief: Terrain Tiles on AWS.</p>
+    <p data-i18n="foot.tm">Android and Google Play are trademarks of Google LLC.</p>
+  </div>
+</footer>
+<script src="/assets/trackhound/trackhound.js"></script>
+<script>
+window.I18N_STRINGS = {
+  "nl": {
+    "nav.skip": "Naar de inhoud",
+    "nav.roadmap": "Roadmap",
+    "nav.press": "Pers",
+    "nav.get": "Haal de app",
+    "store.apple": "Download TrackHound in de App Store",
+    "store.android": "Android-test via",
+    "foot.what": "Navigatie voor kleine wegen, boerderijpaden en onverhard. Gemaakt door één persoon, Michel Storms, in België.",
+    "foot.app": "De app",
+    "foot.help": "Hulp",
+    "foot.legal": "Juridisch",
+    "foot.support": "Vragen en support",
+    "foot.mail": "Mail mij",
+    "foot.more": "Mijn andere apps",
+    "foot.terms": "Gebruiksvoorwaarden",
+    "foot.eula": "Licentie van Apple",
+    "foot.license": "Licentieovereenkomst",
+    "foot.privacy": "Privacybeleid",
+    "foot.rights": "Alle rechten voorbehouden.",
+    "foot.map": "Kaartgegevens © OpenStreetMap-bijdragers. Reliëf: Terrain Tiles op AWS.",
+    "foot.tm": "Android en Google Play zijn handelsmerken van Google LLC.",
+    "meta.title": "TrackHound: offline navigatie voor kleine wegen, gravel en onverhard",
+    "meta.description": "TrackHound stuurt je bewust over kleine wegen, boerderijpaden en onverhard. Routes worden op je telefoon berekend, ook zonder bereik. Turn-by-turn en CarPlay zijn gratis met Basic.",
+    "hero.1": "Zelfde start.",
+    "hero.2": "Zelfde finish.",
+    "hero.3": "Kies je weg.",
+    "hero.p": "TrackHound stuurt je bewust over kleine wegen, boerderijpaden en onverhard. Je telefoon berekent de route zelf, dus het gaat gewoon door als je bereik wegvalt.",
+    "hero.note": "Gratis turn-by-turn en CarPlay met de stijl Basic.",
+    "strip.legend": "Kies een routestijl om die op de kaart te tekenen",
+    "r.shortest": "Kortste",
+    "r.fastest": "Snelste",
+    "r.curviest": "Bochtigste",
+    "r.unpavediest": "Onverhard",
+    "r.all": "Vergelijk alles",
+    "r.sum": "4 routes,<br>25 tot 33 km",
+    "say.all": "Vier stijlen, vier andere wegen. De snelste is meteen ook de langste.",
+    "say.shortest": "De minste kilometers, wat er ook onder je wielen ligt.",
+    "say.fastest": "Omhoog naar de snelweg en weer naar beneden. Prima als je er gewoon moet zijn.",
+    "say.curviest": "Verharde bochten langs de Ourthe, zonder snelweg.",
+    "say.unpavediest": "Eerst smal en rustig, met gravel en boerderijpaden waar die er zijn.",
+    "strip.src": "La Roche-en-Ardenne naar Houffalize met de motor. Afstanden en tijden uit de app.",
+    "i.h": "Daarna wordt het een instrument",
+    "i.p": "Grote pijl, groot cijfer, één blik. Een rallyroadbook voor op je stuur of dashboard, rechtop of dwars, met de bewegende kaart één tik verder.",
+    "i1.t": "Bochten knipperen aan de rand",
+    "i1.p": "De zijkant van het scherm knippert als een richtingaanwijzer voor je afslaat. Je ziet het zonder ernaar te zoeken.",
+    "v.go": "Speel de clip",
+    "v.no": "Pauze",
+    "i2.t": "Te snel, en het wordt rood",
+    "i2.p": "De limiet staat naast je snelheid. Ga je erover, dan zegt de hele rand het.",
+    "i3.t": "Kompasmodus",
+    "i3.p": "Helemaal geen route. Alleen de richting en de afstand tot je bestemming, de weg ernaartoe kies je zelf.",
+    "o.h": "Het bereik stopt. Jij rijdt door.",
+    "o.p": "Download een regio één keer en je telefoon berekent zelf je routes, zelfs in vliegtuigmodus. De kaart langs een route wordt bewaard zodra je ze plant. Je kiest uit bijna 500 regio’s, en die downloaden is altijd gratis.",
+    "p.cap": "Downloadgrootte van enkele regio’s",
+    "p.ice": "IJsland",
+    "p.utah": "Utah",
+    "p.scot": "Schotland",
+    "p.lux": "Luxemburg",
+    "p.be": "België",
+    "k.h": "Wat de hond allemaal kan",
+    "k.p": "Alles hieronder zit nu in de app. Het meeste is gratis.",
+    "t1.t": "Ga ver",
+    "t1.p": "Van de Ardennen naar de Mont Blanc in één lijn, 754 km over kleine wegen, berekend op de telefoon.",
+    "t2.t": "Rijg stops aan elkaar",
+    "t2.p": "Druk lang op de kaart om er een toe te voegen en sleep ze in de volgorde die je wil.",
+    "t3.t": "Of rij gewoon een rondje",
+    "t3.p": "Vrije namiddag, geen bestemming. Stel een afstand in en je krijgt een lus vanaf waar je staat.",
+    "grp.f": "In de gratis app",
+    "k1.t": "CarPlay",
+    "k1.p": "De bewegende kaart, de volgende afslag en instrumenttegels op je autoscherm, plus een kaart op het Dashboard.",
+    "k4.t": "Zoveel stops als je wil",
+    "k4.p": "Druk lang op de kaart voor een stop, versleep hem in de lijst, en de route volgt.",
+    "k5.t": "GPX exporteren",
+    "k5.p": "Deel een geplande route als GPX-bestand of zet ze op een andere gps. GPX importeren hoort bij Pro.",
+    "k7.t": "Tank- en rustpauzes",
+    "k7.p": "Geef je actieradius op en het stelt onderweg tanken, laden, eten of koffie voor, nog voor je het nodig hebt.",
+    "k9.t": "Triplogboek",
+    "k9.p": "Neem elke rit op, met of zonder route. Hij blijft op je telefoon.",
+    "k10.t": "Apple Watch",
+    "k10.p": "Start en stop een rit vanaf je pols, met live hartslag en calorieën.",
+    "k12.t": "Zes manieren om te reizen",
+    "k12.p": "Motor, auto of 4x4, vrachtwagen, fiets, e-step of te voet. Elk krijgt zijn eigen soort route.",
+    "grp.p": "Met Pro",
+    "k2.t": "Vergelijk alles",
+    "k2.p": "Elke stijl tegelijk op de kaart, elk in een eigen kleur, met afstand en tijd naast elkaar.",
+    "k3.t": "Lussen",
+    "k3.p": "Stel een afstand in en je krijgt een rondrit terug naar je eigen voordeur. Tekenen is gratis, rijden is Pro.",
+    "k6.t": "Trackbewerker",
+    "k6.p": "Open de GPX-track van iemand anders en verbeter hem. Versleep een punt en de lijn houdt de vorm die echt gereden is.",
+    "k8.t": "Live verkeer",
+    "k8.p": "Trage, drukke en afgesloten stukken verschijnen als streepjes op je route zodra je wel bereik hebt.",
+    "k11.t": "Je eigen routestijl",
+    "k11.p": "Zet snelwegen, tol en onverhard hoger of lager en bewaar de mix onder je eigen naam.",
+    "f.h": "Gratis",
+    "f.s": "De stijl Basic brengt je overal, afslag per afslag.",
+    "f1": "Turn-by-turn navigatie op iPhone en CarPlay",
+    "f2": "Elke offline regio",
+    "f3": "Alle voertuigen",
+    "f4": "GPX exporteren",
+    "f5": "Geen account en geen advertenties",
+    "g.s": "Voor de wegen waarvoor deze app gemaakt is. Per maand, per jaar of eenmalig. Het jaarplan begint met 14 dagen gratis.",
+    "g1": "Kortste, Snelste, Bochtigste en Onverhard",
+    "g2": "Vergelijk alles, en je eigen bewaarde stijlen",
+    "g3": "Lussen rijden, bewaren en exporteren",
+    "g4": "GPX importeren en de trackbewerker",
+    "g5": "Live verkeer op je route",
+    "g.e": "Installeer hem eerst gratis. Een formule kies je in de app, of nooit.",
+    "q.h": "Zit je vast? Vraag het aan de maker.",
+    "q.p": "Ik maak TrackHound alleen, dus je mail komt bij mij terecht. Vertel me waar je reed en wat de route deed, dan kan ik het meestal nadoen.",
+    "q1.q": "Werkt het echt zonder bereik?",
+    "q1.a": "Ja, zodra de regio op je telefoon staat. Routes berekenen, turn-by-turn en gps werken allemaal op het toestel. Live verkeer en sommige adressen zoeken vragen wel een verbinding.",
+    "q2.q": "Welke regio heb ik nodig?",
+    "q2.a": "Die waar je vertrekt, plus elke regio waar de route door gaat. Rij je over een grens, download dan beide kanten.",
+    "q3.q": "Stuurt Onverhard mij over privéterrein?",
+    "q3.a": "Het volgt de toegangsregels in de kaartgegevens, en die worden door vrijwilligers gemaakt. Borden ter plaatse gaan altijd voor, en je eigen oordeel ook.",
+    "q4.q": "Welke iPhone heb ik nodig?",
+    "q4.a": "Elke iPhone met iOS 18.6 of nieuwer. Op Android zit de app in een gesloten test, en <a href=\"/trackhound/android/\">daar kan je aan meedoen<\/a>.",
+    "q5.q": "Wat weet jij over waar ik rij?",
+    "q5.a": "Niets. Routes, ritten en favorieten blijven op je telefoon. Het <a href=\"/trackhound/privacy/\">privacybeleid<\/a> noemt elke dienst waar de app contact mee heeft.",
+    "e.h": "Routes voor de minder bereden wegen.",
+    "e.p": "Download vanavond je regio. Verdwaal dit weekend met opzet.",
+    "hero.map": "Kaart van de Ardennen met vier routes van La Roche-en-Ardenne naar Houffalize, één per routestijl",
+    "a.dash": "Roadbook, dwars",
+    "a.reads": "Roadbook, rechtop",
+    "a.trio": "Planningsschermen",
+    "a.vid": "Roadbook tijdens een rit door La Roche-en-Ardenne",
+    "t1.alt": "Route van La Roche-en-Ardenne naar Chamonix, 754 km",
+    "t2.alt": "Route met drie stops tussen La Roche-en-Ardenne en Bastogne",
+    "t3.alt": "Een fietslus van 14 km vanuit La Roche-en-Ardenne",
+    "i.alt": "TrackHound-roadbook in liggende stand: volgende afslag over 1,1 km op een rotonde, koers 221 graden, snelheid 41 KPH",
+    "i2.alt": "Snelheidstegel met 70 KPH in rood naast een bord van 50, met een rode rand rond het scherm",
+    "i3.alt": "Kompasmodus: een pijl en 10,2 km tot de bestemming",
+    "o.alt": "Scherm met offline kaarten per werelddeel"
+  },
+  "fr": {
+    "nav.skip": "Aller au contenu",
+    "nav.roadmap": "Feuille de route",
+    "nav.press": "Presse",
+    "nav.get": "Obtenir l'app",
+    "store.apple": "Télécharger TrackHound sur l'App Store",
+    "store.android": "Test Android sur",
+    "foot.what": "La navigation pour les petites routes, les chemins agricoles et la terre. Développée en solo par Michel Storms, en Belgique.",
+    "foot.app": "L'app",
+    "foot.help": "Aide",
+    "foot.legal": "Mentions légales",
+    "foot.support": "Questions et support",
+    "foot.mail": "M'écrire",
+    "foot.more": "Mes autres apps",
+    "foot.terms": "Conditions d'utilisation",
+    "foot.eula": "Licence d'Apple",
+    "foot.license": "Contrat de licence",
+    "foot.privacy": "Politique de confidentialité",
+    "foot.rights": "Tous droits réservés.",
+    "foot.map": "Données cartographiques © contributeurs OpenStreetMap. Relief : Terrain Tiles sur AWS.",
+    "foot.tm": "Android et Google Play sont des marques de Google LLC.",
+    "meta.title": "TrackHound : navigation hors ligne pour petites routes, gravier et terre",
+    "meta.description": "TrackHound vous emmène exprès sur les petites routes, les chemins agricoles et la terre. Les itinéraires sont calculés sur votre téléphone, même sans réseau. Guidage et CarPlay gratuits avec Basic.",
+    "hero.1": "Même départ.",
+    "hero.2": "Même arrivée.",
+    "hero.3": "À vous la route.",
+    "hero.p": "TrackHound vous envoie exprès sur les petites routes, les chemins agricoles et la terre. L'itinéraire est calculé sur votre téléphone, alors ça continue quand le réseau s'arrête.",
+    "hero.note": "Guidage et CarPlay gratuits avec le style Basic.",
+    "strip.legend": "Choisissez un style d'itinéraire pour le tracer sur la carte",
+    "r.shortest": "Plus court",
+    "r.fastest": "Plus rapide",
+    "r.curviest": "Plus sinueux",
+    "r.unpavediest": "Non goudronné",
+    "r.all": "Tout comparer",
+    "r.sum": "4 routes,<br>de 25 à 33 km",
+    "say.all": "Quatre styles, quatre routes différentes. La plus rapide est aussi la plus longue.",
+    "say.shortest": "Le moins de kilomètres, quelle que soit la surface.",
+    "say.fastest": "On monte jusqu'à l'autoroute et on redescend. Parfait quand il faut juste arriver.",
+    "say.curviest": "Des virages goudronnés le long de l'Ourthe, sans autoroute.",
+    "say.unpavediest": "D'abord étroit et tranquille, avec du gravier et des chemins agricoles là où il y en a.",
+    "strip.src": "De La Roche-en-Ardenne à Houffalize à moto. Distances et temps donnés par l'app.",
+    "i.h": "Ensuite, il devient un instrument",
+    "i.p": "Une grande flèche, un grand chiffre, un coup d'œil. Un road book de rallye pour le guidon ou le tableau de bord, debout ou couché, et la carte animée à un tap.",
+    "i1.t": "Les virages clignotent au bord",
+    "i1.p": "Le côté de l'écran clignote comme un clignotant avant le virage. Vous le voyez sans le chercher.",
+    "v.go": "Lire le clip",
+    "v.no": "Pause",
+    "i2.t": "Trop vite, et tout devient rouge",
+    "i2.p": "La limite s'affiche à côté de votre vitesse. Si vous la dépassez, tout le cadre vous le dit.",
+    "i3.t": "Mode Boussole",
+    "i3.p": "Aucun itinéraire. Juste la direction et la distance jusqu'à l'arrivée, le chemin est à vous.",
+    "o.h": "Le réseau s'arrête. Vous, non.",
+    "o.p": "Téléchargez une région une seule fois et votre téléphone calcule lui-même les itinéraires, même en mode avion. La carte le long d'un itinéraire est enregistrée quand vous le planifiez. Près de 500 régions au choix, toutes gratuites à télécharger.",
+    "p.cap": "Taille de téléchargement de quelques régions",
+    "p.ice": "Islande",
+    "p.utah": "Utah",
+    "p.scot": "Écosse",
+    "p.lux": "Luxembourg",
+    "p.be": "Belgique",
+    "k.h": "Tout ce que le chien sait faire",
+    "k.p": "Tout ce qui suit est dans l'app aujourd'hui. La plupart est gratuit.",
+    "t1.t": "Partez loin",
+    "t1.p": "Des Ardennes au mont Blanc d'un seul trait, 754 km de petites routes, calculés sur le téléphone.",
+    "t2.t": "Enchaînez les étapes",
+    "t2.p": "Appui long sur la carte pour en ajouter une, puis glissez-les dans l'ordre voulu.",
+    "t3.t": "Ou faites juste un tour",
+    "t3.p": "Un après-midi libre, aucune destination. Indiquez une distance et il trace une boucle d'où vous êtes.",
+    "grp.f": "Dans l'app gratuite",
+    "k1.t": "CarPlay",
+    "k1.p": "La carte animée, le prochain virage et les tuiles d'instruments sur l'écran de votre voiture, plus une carte sur le Dashboard.",
+    "k4.t": "Autant d'étapes que vous voulez",
+    "k4.p": "Appui long sur la carte pour poser une étape, glissez-la dans la liste, et l'itinéraire suit.",
+    "k5.t": "Export GPX",
+    "k5.p": "Partagez un itinéraire en fichier GPX, ou chargez-le sur un autre GPS. L'import de fichiers GPX fait partie de Pro.",
+    "k7.t": "Pauses et carburant",
+    "k7.p": "Indiquez votre autonomie et il propose carburant, recharge, repas ou café en route, avant que ce soit urgent.",
+    "k9.t": "Journal de trajets",
+    "k9.p": "Enregistrez chaque sortie, avec ou sans itinéraire. Elle reste sur votre téléphone.",
+    "k10.t": "Apple Watch",
+    "k10.p": "Démarrez et arrêtez une sortie depuis le poignet, avec fréquence cardiaque et calories en direct.",
+    "k12.t": "Six façons de rouler",
+    "k12.p": "Moto, voiture ou 4x4, camion, vélo, trottinette électrique ou à pied. Chacun a son propre type d'itinéraire.",
+    "grp.p": "Avec Pro",
+    "k2.t": "Tout comparer",
+    "k2.p": "Tous les styles sur la carte à la fois, chacun dans sa couleur, distances et temps côte à côte.",
+    "k3.t": "Boucles",
+    "k3.p": "Indiquez une distance et obtenez une boucle qui revient à votre porte. La tracer est gratuit, la rouler demande Pro.",
+    "k6.t": "Éditeur de traces",
+    "k6.p": "Ouvrez la trace GPX de quelqu'un d'autre et corrigez-la. Déplacez un point et la ligne garde la forme réellement roulée.",
+    "k8.t": "Trafic en direct",
+    "k8.p": "Les tronçons lents, chargés ou fermés s'affichent en tirets sur votre itinéraire dès que vous avez du réseau.",
+    "k11.t": "Votre propre style",
+    "k11.p": "Réglez autoroutes, péages et terre à votre goût, puis enregistrez le mélange sous votre propre nom.",
+    "f.h": "Gratuit",
+    "f.s": "Le style Basic vous emmène partout, virage par virage.",
+    "f1": "Guidage virage par virage sur iPhone et CarPlay",
+    "f2": "Toutes les régions hors ligne",
+    "f3": "Tous les véhicules",
+    "f4": "Export GPX",
+    "f5": "Ni compte, ni publicité",
+    "g.s": "Pour les routes qui ont donné naissance à l'app. Au mois, à l'année ou en une fois. La formule annuelle commence par 14 jours gratuits.",
+    "g1": "Plus court, Plus rapide, Plus sinueux et Non goudronné",
+    "g2": "Tout comparer, et vos propres styles enregistrés",
+    "g3": "Rouler, enregistrer et exporter des boucles",
+    "g4": "Import GPX et éditeur de traces",
+    "g5": "Trafic en direct sur votre itinéraire",
+    "g.e": "Installez-la d'abord gratuitement. Vous choisissez une formule dans l'app, ou jamais.",
+    "q.h": "Bloqué ? Demandez à celui qui l'a faite.",
+    "q.p": "Je développe TrackHound en solo, votre e-mail arrive donc chez moi. Dites-moi où vous rouliez et ce que l'itinéraire a fait, je peux en général le reproduire.",
+    "q1.q": "Ça marche vraiment sans réseau ?",
+    "q1.a": "Oui, une fois la région sur votre téléphone. Le calcul, le guidage et le GPS fonctionnent sur l'appareil. Le trafic en direct et certaines recherches d'adresses demandent une connexion.",
+    "q2.q": "Quelle région me faut-il ?",
+    "q2.a": "Celle du départ, plus chaque région traversée. Si vous passez une frontière, téléchargez les deux côtés.",
+    "q3.q": "Le style Non goudronné m'envoie-t-il sur des terrains privés ?",
+    "q3.a": "Il suit les règles d'accès des données cartographiques, qui sont faites par des bénévoles. Les panneaux sur place priment toujours, votre jugement aussi.",
+    "q4.q": "Quel iPhone me faut-il ?",
+    "q4.a": "Tout iPhone sous iOS 18.6 ou plus récent. Sur Android, l'app est en test fermé, et <a href=\"/trackhound/android/\">vous pouvez le rejoindre<\/a>.",
+    "q5.q": "Que savez-vous de mes trajets ?",
+    "q5.a": "Rien. Itinéraires, trajets et favoris restent sur votre téléphone. La <a href=\"/trackhound/privacy/\">politique de confidentialité<\/a> cite chaque service contacté par l'app.",
+    "e.h": "Des itinéraires pour les routes oubliées.",
+    "e.p": "Téléchargez votre région ce soir. <span class=\"nb\">Perdez-vous<\/span> exprès ce week-end.",
+    "hero.map": "Carte des Ardennes belges avec quatre itinéraires de La Roche-en-Ardenne à Houffalize, un par style",
+    "a.reads": "Road book, à la verticale",
+    "a.dash": "Road book, à l'horizontale",
+    "a.trio": "Écrans de planification",
+    "a.vid": "Road book pendant un trajet dans La Roche-en-Ardenne",
+    "t1.alt": "Itinéraire de La Roche-en-Ardenne à Chamonix, 754 km",
+    "t2.alt": "Itinéraire avec trois étapes entre La Roche-en-Ardenne et Bastogne",
+    "t3.alt": "Une boucle à vélo de 14 km depuis La Roche-en-Ardenne",
+    "i.alt": "Road book TrackHound en paysage : prochain virage dans 1,1 km à un rond-point, cap 221 degrés, vitesse 41 KPH",
+    "i2.alt": "Tuile de vitesse affichant 70 KPH en rouge à côté d'un panneau 50, avec un cadre rouge autour de l'écran",
+    "i3.alt": "Mode Boussole : une flèche et 10,2 km jusqu'à la destination",
+    "o.alt": "Écran des cartes hors ligne, classées par continent"
+  }
+};
+</script>
+<script>
+// Campaign attribution. A link of the form https://trackhoundapp.com/?s=<token>
+// rewrites the App Store button's ct= value to that token, so an install can be
+// traced back to the post or placement that sent the visitor. Without ?s= the
+// static token in the markup stands (web-hero, web-cta). Token registry and
+// naming rules live in Docs/campaign-tokens.md in the app repo.
+(function () {
+  try {
+    var s = new URLSearchParams(window.location.search).get('s');
+    if (!s || !/^[a-z0-9][a-z0-9-]{0,29}$/.test(s)) return;
+    document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
+      var u = new URL(a.href);
+      u.searchParams.set('ct', s);
+      a.href = u.toString();
+    });
+  } catch (e) { /* leave the static token in place */ }
+})();
+</script>
+<script src="/assets/i18n.js"></script>
 </body>
 </html>
