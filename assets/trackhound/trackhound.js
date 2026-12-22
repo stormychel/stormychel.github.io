@@ -18,6 +18,9 @@
     };
     toggle.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
     links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', function (e) {
+      if (links.classList.contains('open') && !e.target.closest('.bar')) { e.preventDefault(); setMenu(false); }
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); }
     });
