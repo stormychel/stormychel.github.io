@@ -28,7 +28,7 @@
     var phone = window.matchMedia('(max-width: 860px)');
     var fit = function () { svg.setAttribute('viewBox', phone.matches ? svg.dataset.phone : svg.dataset.desk); };
     fit();
-    phone.addEventListener('change', fit);
+    if (phone.addEventListener) phone.addEventListener('change', fit);
 
     var groups = Array.prototype.slice.call(svg.querySelectorAll('g[data-r]'));
     var puck = svg.querySelector('.puck');
@@ -41,7 +41,7 @@
       var t0 = null, ms = 1100;
       cased.forEach(function (p) { p.style.strokeDasharray = len + 1; p.style.strokeDashoffset = len + 1; });
       requestAnimationFrame(function step(now) {
-        if (id !== run) { clear(cased); return; }
+        if (id !== run) return;
         if (t0 === null) t0 = now + delay;
         var k = Math.min(1, Math.max(0, (now - t0) / ms));
         var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -63,6 +63,7 @@
       groups.forEach(function (g, i) {
         var on = style === 'all' || g.dataset.r === style;
         g.classList.toggle('off', !on);
+        clear(g.querySelectorAll('.r'));
         if (on && animate && !calm.matches && g.querySelector('.line')) draw(g, style === 'all' ? i * 260 : 0, style !== 'all', run);
       });
     }
@@ -87,7 +88,7 @@
       btn.classList.toggle('on', !v.paused);
     };
     btn.hidden = false;
-    btn.addEventListener('click', function () { held = !v.paused; if (held) v.pause(); else v.play(); });
+    btn.addEventListener('click', function () { held = !v.paused; if (held) v.pause(); else v.play().catch(function () {}); });
     v.addEventListener('play', paint);
     v.addEventListener('pause', paint);
     paint();
@@ -99,12 +100,12 @@
   // Copy the boilerplate
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     if (!navigator.clipboard) return;
+    var label = b.textContent;
     b.hidden = false;
     b.addEventListener('click', function () {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim()).then(function () {
-        var was = b.textContent;
         b.textContent = 'Copied';
-        setTimeout(function () { b.textContent = was; }, 1800);
+        setTimeout(function () { b.textContent = label; }, 1800);
       });
     });
   });

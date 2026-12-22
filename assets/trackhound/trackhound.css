@@ -74,6 +74,7 @@ h3{font-stretch:84%;font-weight:750;font-size:1.32rem;line-height:1.15;letter-sp
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;background:var(--orange);color:var(--ink)!important;font-weight:700;font-size:1rem;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--ink);color:var(--bone)!important}
 .night .btn:hover{background:var(--bone);color:var(--ink)!important}
+.btn[hidden]{display:none}
 .btn.line{background:transparent}
 .btn.line:hover{background:var(--ink)}
 .night .btn.line{border-color:var(--bone-2);color:var(--bone)!important}
